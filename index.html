@@ -14,7 +14,7 @@
   --serif:"Noto Serif TC","Songti TC",serif; --sans:"Noto Sans TC","PingFang TC",system-ui,sans-serif;
   --lo:"Charis SIL","Gentium Plus","Times New Roman",serif;
 }
-:root[data-theme="dark"]{
+:root[data-mode="dark"]{
   --bg:#141922; --paper:#1c2330; --ink:#ece9e2; --muted:#a3a9b5; --line:#2f3847;
   --indigo:#8db6ee; --indigo-2:#1f3150; --brick:#f08a80; --brick-2:#3a2422; --gold:#e8bd5a;
   --ok:#7fcf98; --ok-2:#1d3526; --bad:#f08a80; --bag-w:#1c2330; color-scheme:dark}
@@ -232,7 +232,7 @@ footer a{color:var(--indigo)}
 .ex .ez{color:var(--muted)}
 .tag.pat{background:var(--ok-2);color:var(--ok);font-family:var(--lo);letter-spacing:.06em}
 .tag.zod{background:#fdf1d6;color:#9a6a00}
-:root[data-theme="dark"] .tag.zod{background:#3a3020;color:var(--gold)}
+:root[data-mode="dark"] .tag.zod{background:#3a3020;color:var(--gold)}
 .stage .bigemo{font-size:calc(var(--z)*clamp(60px,12vh,150px));line-height:1;margin:0}
 .stage .bigzh{font-size:calc(var(--z)*clamp(26px,4vw,60px));font-weight:700;color:var(--brick);margin:0}
 .stage .bigex{font-size:calc(var(--z)*clamp(20px,2.8vw,42px));margin:0;max-width:26em;display:grid;gap:.3em}
@@ -260,7 +260,7 @@ footer a{color:var(--indigo)}
   --serif:var(--hand);
   --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .42 0 0 0 0 .36 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
-:root[data-theme="dark"]{
+:root[data-mode="dark"]{
   --bg:#1e1c19; --paper:#282521; --ink:#eee8dc; --muted:#aaa296; --line:#3b3731;
   --indigo:#86bfe0; --indigo-2:#1f3340; --brick:#f08c80; --brick-2:#3d2622; --gold:#e3b464;
   --ok:#93cc8c; --ok-2:#22331f; --bad:#f08c80; --bag-w:#282521;
@@ -541,11 +541,11 @@ let picked=store.get('twd-picked',[]);
 (function(){const root=document.documentElement,btn=document.getElementById('themeBtn');
   const sun='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>';
   const moon='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>';
-  let saved=null;try{saved=localStorage.getItem('twd-theme')}catch(e){}
-  if(saved==='dark'||saved==='light')root.setAttribute('data-theme',saved);
-  const isDark=()=>root.getAttribute('data-theme')==='dark';
+  let saved=null;try{saved=localStorage.getItem('twd-mode')}catch(e){}
+  if(saved==='dark'||saved==='light')root.setAttribute('data-mode',saved);
+  const isDark=()=>root.getAttribute('data-mode')==='dark';
   const draw=()=>{btn.innerHTML=isDark()?sun+'淺色模式':moon+'深色模式'};
-  btn.addEventListener('click',()=>{const t=isDark()?'light':'dark';root.setAttribute('data-theme',t);try{localStorage.setItem('twd-theme',t)}catch(e){}draw()});
+  btn.addEventListener('click',()=>{const t=isDark()?'light':'dark';root.setAttribute('data-mode',t);try{localStorage.setItem('twd-mode',t)}catch(e){}draw()});
   draw();})();
 /* ---------- 聲音：真人錄音 am、AI 合成 af 都打包在 packs/ ---------- */
 const audio=new Audio();
