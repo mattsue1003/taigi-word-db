@@ -346,6 +346,15 @@ img.pic{display:block;object-fit:contain;background:var(--c-white);border-radius
 .rvpic{display:flex;justify-content:center}.rvpic img.pic{width:clamp(110px,16vh,180px);height:auto;aspect-ratio:1}
 img.pic.mini{display:inline-block;width:30px;height:30px;vertical-align:middle;border-radius:5px}
 .a4 .h img.pic.e{float:right;width:84px;height:84px;background:#fff;margin-top:-6px}
+/* 投影大字：顯示意思／例句／提問後，圖片縮小，內容不擠到按鈕 */
+.stage .body{overflow:auto;justify-content:safe center;gap:2vh}
+.stage.rev .bigemo img.pic{height:calc(var(--z)*clamp(90px,17vh,190px))}
+.stage.rev .bighan{font-size:calc(var(--z)*clamp(36px,6.4vw,104px))}
+.stage.rev .bigmean{font-size:calc(var(--z)*clamp(20px,2.5vw,38px));padding:10px 24px}
+.stage.rev .biglo{font-size:calc(var(--z)*clamp(20px,2.4vw,36px))}
+.stage.rev .bigzh{font-size:calc(var(--z)*clamp(22px,3vw,46px))}
+.stage.rev .bigq{font-size:calc(var(--z)*clamp(20px,2.4vw,36px))}
+.stage.rev .bigq{max-width:40em}.stage.rev .bigmean{max-width:30em}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -687,12 +696,13 @@ function drawStage(){
   $('#stMean').textContent=it.mean;$('#stMean').classList.toggle('small',it.mean.length>40);
   $('#stEx').innerHTML=it.ex?`<span class="t">${esc(it.ex.t)}</span><span class="el">${esc(it.ex.lo)}</span><span class="ez">${esc(it.ex.zh)}</span>`:'';
   $('#stQ').textContent='聊一聊：'+it.q;
-  SS=0;['#stZh','#stMean','#stEx','#stQ'].forEach(k=>$(k).hidden=true);$('#stShow').textContent='看意思';
+  SS=0;$('#stage').classList.remove('rev');['#stZh','#stMean','#stEx','#stQ'].forEach(k=>$(k).hidden=true);$('#stShow').textContent='看意思';
   $('#stPlay').disabled=!hasAudio(it);
 }
 function stageShow(){const it=SL[SI];
   const steps=[()=>{$('#stZh').hidden=!$('#stZh').textContent;$('#stMean').hidden=false},...(it.ex?[()=>{$('#stMean').hidden=true;$('#stEx').hidden=false}]:[]),()=>{$('#stQ').hidden=false}];
   if(SS<steps.length){steps[SS]();SS++}
+  $('#stage').classList.add('rev');
   $('#stShow').textContent=SS>=steps.length?'已全部顯示':(it.ex&&SS===1?'看例句':'看提問');
 }
 function closeStage(){$('#stage').hidden=true;document.body.style.overflow='';stopAudio();if(stageRet&&stageRet.focus)try{stageRet.focus()}catch(e){}stageRet=null}
