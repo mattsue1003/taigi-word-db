@@ -1,0 +1,823 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"></head><body style="margin:0">
+<title>台語好詞庫：疊字・動物・水果</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@500;700;900&family=Noto+Sans+TC:wght@400;500;700&family=Charis+SIL:ital,wght@0,400;0,700;1,400&display=swap">
+<style>
+/* 版面：茄芷袋（紅白藍綠條紋）＋藍色雙框大標；俗諺卡像一張張字帖；投影模式全螢幕大字 */
+:root{
+  --bg:#f6f4ee; --paper:#ffffff; --ink:#1d2430; --muted:#5b6270; --line:#dcd8ce;
+  --indigo:#2b66b1; --indigo-2:#e2ecf8; --brick:#d23f3a; --brick-2:#fbe5e3; --gold:#e0a21e;
+  --ok:#2c9150; --ok-2:#e0f2e6; --bad:#d23f3a;
+  --bag-r:#e04a44; --bag-b:#3a7cc8; --bag-g:#43a85a; --bag-w:#ffffff;
+  --serif:"Noto Serif TC","Songti TC",serif; --sans:"Noto Sans TC","PingFang TC",system-ui,sans-serif;
+  --lo:"Charis SIL","Gentium Plus","Times New Roman",serif;
+}
+:root[data-theme="dark"]{
+  --bg:#141922; --paper:#1c2330; --ink:#ece9e2; --muted:#a3a9b5; --line:#2f3847;
+  --indigo:#8db6ee; --indigo-2:#1f3150; --brick:#f08a80; --brick-2:#3a2422; --gold:#e8bd5a;
+  --ok:#7fcf98; --ok-2:#1d3526; --bad:#f08a80; --bag-w:#1c2330; color-scheme:dark}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+#quiz:focus,#stage:focus{outline:none}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.65}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.wrap{max-width:1180px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+/* 茄芷袋條紋帶 */
+.bagband{height:42px;background:
+  linear-gradient(var(--bag-r) 0 11px,var(--bag-w) 11px 14px,var(--bag-b) 14px 25px,var(--bag-w) 25px 28px,var(--bag-g) 28px 39px,var(--bag-w) 39px 42px);
+  -webkit-mask:repeating-linear-gradient(90deg,#000 0 46px,rgba(0,0,0,.82) 46px 48px);mask:repeating-linear-gradient(90deg,#000 0 46px,rgba(0,0,0,.82) 46px 48px)}
+
+/* 頁首 */
+header.top{background:var(--paper);color:var(--ink);margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:env(safe-area-inset-top,0px)}
+.top .wrap{display:flex;align-items:center;gap:20px;flex-wrap:wrap;padding-block:22px 0}
+.seal{width:64px;height:64px;flex:none;border:3px solid var(--brick);border-radius:8px;color:var(--brick);font-family:var(--serif);font-weight:900;font-size:22px;line-height:1.05;display:grid;grid-template-columns:1fr 1fr;place-items:center;padding:4px;transform:rotate(-4deg);background:var(--paper)}
+.brand h1{margin:0;font-family:var(--sans);font-weight:700;font-size:clamp(34px,5.2vw,58px);letter-spacing:.08em;line-height:1.1;text-wrap:balance;
+  color:var(--bag-b);-webkit-text-stroke:0;text-shadow:0 0 0 var(--bag-b),2px 2px 0 var(--paper),4px 4px 0 var(--bag-b)}
+.themebtn{margin-left:auto;align-self:flex-start;display:inline-flex;align-items:center;gap:8px;border:2px solid var(--line);background:var(--paper);color:var(--ink);border-radius:999px;padding:8px 16px;font-weight:700;font-size:15px}
+.themebtn:hover{border-color:var(--indigo);color:var(--indigo)}
+.themebtn svg{width:18px;height:18px}
+.brand p{margin:8px 0 0;color:var(--muted);font-size:15px;font-family:var(--serif)}
+.brand p b{color:var(--brick);font-weight:700}
+nav.tabs{display:flex;gap:6px;width:100%;margin-top:16px;overflow-x:auto}
+nav.tabs a{color:var(--indigo);text-decoration:none;padding:10px 18px;border-radius:12px 12px 0 0;font-weight:700;white-space:nowrap;border:2px solid transparent;border-bottom:0}
+nav.tabs a[aria-current="page"]{background:var(--bg);color:var(--brick);border-color:var(--line)}
+
+main{padding-block:24px 60px}
+.view[hidden]{display:none}
+
+/* 篩選列 */
+.filters{display:grid;gap:12px;margin-bottom:18px}
+.searchrow{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.searchrow input[type=search]{flex:1 1 280px;min-width:0;padding:12px 16px;border:1.5px solid var(--line);border-radius:12px;background:var(--paper);font-size:18px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{border:1.5px solid var(--line);background:var(--paper);padding:6px 14px;border-radius:999px;font-weight:500;font-size:16px}
+.chip[aria-pressed="true"]{background:var(--indigo);border-color:var(--indigo);color:var(--paper)}
+.chip .n{font-variant-numeric:tabular-nums;opacity:.7;margin-left:4px;font-size:13px}
+.toggles{display:flex;gap:18px;flex-wrap:wrap;color:var(--muted);font-size:15px}
+.toggles label{display:flex;gap:6px;align-items:center;cursor:pointer}
+.toggles input{width:18px;height:18px;accent-color:var(--brick)}
+.count{color:var(--muted);font-size:15px}
+.help{color:var(--indigo);font-size:15px;align-self:center}
+
+/* 卡片 */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:16px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:18px 18px 14px;display:flex;flex-direction:column;gap:8px;min-width:0;cursor:zoom-in;transition:border-color .15s,box-shadow .15s}
+.card{position:relative;overflow:hidden}
+.card::before{content:"";position:absolute;left:0;right:0;top:0;height:5px;background:linear-gradient(90deg,var(--bag-r) 0 33%,var(--bag-b) 33% 66%,var(--bag-g) 66%)}
+.card:hover{border-color:var(--indigo);box-shadow:0 4px 18px rgba(35,64,107,.12)}
+.card .zoom{font-size:13px;color:var(--muted)}
+.voice{display:inline-flex;border:1.5px solid var(--line);border-radius:999px;overflow:hidden;background:var(--paper)}
+.voice button{border:0;background:transparent;padding:6px 14px;font-size:15px;font-weight:500}
+.voice button[aria-pressed="true"]{background:var(--brick);color:#fff}
+.card .meta{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13px;color:var(--muted)}
+.tag{display:inline-block;padding:1px 9px;border-radius:6px;background:var(--indigo-2);color:var(--indigo);font-weight:700;font-size:13px}
+.tag.feat{background:var(--brick-2);color:var(--brick)}
+.han{font-family:var(--serif);font-weight:700;font-size:25px;line-height:1.4;margin:0;cursor:pointer;text-wrap:balance}
+.han:hover{color:var(--brick)}
+.lo{font-family:var(--lo);font-size:17px;color:var(--indigo);margin:0;line-height:1.5}
+.mean{margin:0;font-size:16px}
+.q{margin:0;font-size:15px;color:var(--muted);border-top:1px dashed var(--line);padding-top:8px}
+.q b{color:var(--brick);font-weight:700}
+.sens{font-size:14px;color:var(--brick);background:var(--brick-2);border-radius:8px;padding:4px 10px;margin:0}
+.actions{display:flex;gap:8px;margin-top:auto;padding-top:4px;flex-wrap:wrap}
+.btn{border:1.5px solid var(--line);background:transparent;border-radius:10px;padding:6px 12px;font-size:15px;font-weight:500;display:inline-flex;align-items:center;gap:6px;text-decoration:none;color:var(--ink)}
+.btn:hover{border-color:var(--indigo);color:var(--indigo)}
+.btn.play{background:var(--indigo);border-color:var(--indigo);color:var(--paper)}
+.btn.play:hover{color:var(--paper);opacity:.9}
+.btn.play[disabled]{opacity:.35;cursor:not-allowed}
+.btn.on{background:var(--brick-2);border-color:var(--brick);color:var(--brick)}
+.btn.big{font-size:19px;padding:12px 22px;border-radius:12px}
+.btn.primary{background:var(--brick);border-color:var(--brick);color:#fff}
+.btn.primary:hover{color:#fff;opacity:.92}
+.more{display:flex;justify-content:center;margin-top:22px}
+.empty{padding:40px;text-align:center;color:var(--muted)}
+
+/* 投影大字 */
+.stage{position:fixed;inset:0;background:var(--bg);z-index:50;display:flex;flex-direction:column;padding:calc(env(safe-area-inset-top,0px) + 16px) max(20px,env(safe-area-inset-right,0px)) calc(env(safe-area-inset-bottom,0px) + 16px) max(20px,env(safe-area-inset-left,0px))}
+.stage::after,#quiz.full::after{content:"";position:fixed;left:0;right:0;bottom:0;height:12px;background:linear-gradient(90deg,var(--bag-r) 0 33.3%,var(--bag-b) 33.3% 66.6%,var(--bag-g) 66.6%);pointer-events:none}
+.stage .bar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.stage .body{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:3vh;text-align:center;min-height:0}
+.stage{--z:1}
+.stage .bighan{font-family:var(--serif);font-weight:900;font-size:calc(var(--z)*clamp(40px,8.6vw,132px));line-height:1.3;margin:0;text-wrap:balance;max-width:16em}
+.stage .biglo{font-family:var(--lo);font-size:calc(var(--z)*clamp(22px,3.2vw,48px));color:var(--indigo);margin:0;max-width:30em}
+.stage .bigmean{font-size:calc(var(--z)*clamp(24px,3.6vw,54px));margin:0;max-width:24em;padding:14px 28px;border-radius:16px;background:var(--paper);border:1px solid var(--line)}
+.stage .bigq{font-size:calc(var(--z)*clamp(20px,2.6vw,38px));color:var(--brick);margin:0;max-width:28em}
+.stage .ctrl{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
+
+/* 遊戲 */
+.modes{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin-bottom:20px}
+.mode{background:var(--paper);border:1.5px solid var(--line);border-radius:14px;padding:16px;text-align:left;display:grid;gap:4px}
+.mode b{font-family:var(--serif);font-size:21px}
+.mode span{color:var(--muted);font-size:15px}
+.mode[aria-pressed="true"]{border-color:var(--brick);box-shadow:inset 0 0 0 1.5px var(--brick)}
+.setup{display:flex;gap:16px;flex-wrap:wrap;align-items:center;margin-bottom:24px}
+.setup label{display:flex;gap:8px;align-items:center}
+.setup select{padding:8px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--paper)}
+.quiz{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:clamp(18px,4vw,40px);display:grid;gap:20px}
+.quiz .prog{display:flex;justify-content:space-between;color:var(--muted);font-variant-numeric:tabular-nums}
+.quiz .prompt{font-family:var(--serif);font-weight:900;font-size:clamp(28px,5vw,58px);line-height:1.35;text-align:center;margin:0;text-wrap:balance}
+.quiz .prompt.small{font-family:var(--sans);font-weight:500;font-size:clamp(22px,3.4vw,38px)}
+.quiz .prompt .blank{display:inline-block;min-width:4em;border-bottom:4px solid var(--brick);margin-left:.2em}
+.quiz .hint{text-align:center;color:var(--muted);margin:0}
+.opts{display:grid;gap:12px}
+.opt{border:2px solid var(--line);background:var(--bg);border-radius:14px;padding:16px 20px;text-align:left;font-size:clamp(19px,2.4vw,28px);line-height:1.45;display:flex;gap:14px;align-items:baseline}
+.opt .k{flex:none;width:1.8em;height:1.8em;display:grid;place-items:center;border-radius:50%;background:var(--indigo-2);color:var(--indigo);font-weight:700;font-size:.8em}
+.opt.serif{font-family:var(--serif);font-weight:700}
+.opt.right{border-color:var(--ok);background:var(--ok-2)}
+.opt.wrong{border-color:var(--bad);background:var(--brick-2)}
+.reveal{display:grid;gap:8px;text-align:center;border-top:1px dashed var(--line);padding-top:18px}
+.reveal .han{font-size:clamp(26px,3.6vw,42px);cursor:default}
+.reveal .lo{font-size:clamp(17px,2vw,24px)}
+.reveal .mean{font-size:clamp(18px,2.2vw,26px)}
+.reveal .hint{font-size:clamp(18px,2.2vw,26px);font-weight:700;color:var(--ink)}
+.reveal .q{border:0;font-size:clamp(17px,2vw,24px);color:var(--brick)}
+#quiz.full{position:fixed;inset:0;z-index:40;background:var(--bg);overflow:auto;--z:1;
+  padding:calc(env(safe-area-inset-top,0px) + 12px) max(16px,env(safe-area-inset-right,0px)) calc(env(safe-area-inset-bottom,0px) + 16px) max(16px,env(safe-area-inset-left,0px))}
+#quiz.full .quiz{min-height:100%;border:0;background:transparent;padding:0 clamp(0px,3vw,48px);align-content:space-evenly;gap:2.4vh}
+#quiz.full .qbar{display:flex}
+#quiz.full .prog{font-size:calc(var(--z)*clamp(18px,2vw,28px))}
+#quiz.full .prompt{font-size:calc(var(--z)*clamp(40px,7.4vw,116px))}
+#quiz.full .prompt.small{font-size:calc(var(--z)*clamp(28px,4.6vw,70px))}
+#quiz.full .hint{font-size:calc(var(--z)*clamp(18px,2.2vw,32px))}
+#quiz.full .opt{font-size:calc(var(--z)*clamp(24px,3.8vw,58px));padding:2vh 2.4vw;border-width:3px}
+#quiz.full .reveal .han{font-size:calc(var(--z)*clamp(30px,4.6vw,70px))}
+#quiz.full .reveal .lo,#quiz.full .reveal .mean,#quiz.full .reveal .hint,#quiz.full .reveal .q{font-size:calc(var(--z)*clamp(20px,2.8vw,42px))}
+#quiz.full .score{font-size:calc(var(--z)*clamp(70px,14vw,200px))}
+#quiz.full .btn.big{font-size:calc(var(--z)*clamp(20px,2.4vw,34px));padding:1.4vh 2.2vw}
+.qbar{display:none;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.score{font-family:var(--serif);font-size:clamp(44px,8vw,96px);font-weight:900;text-align:center;color:var(--brick);margin:0}
+
+/* 課程 */
+.two{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px;align-items:start}
+@media (max-width:860px){.two{grid-template-columns:1fr}}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:20px}
+.panel h2,.guide h2{font-family:var(--serif);margin:0 0 10px;font-size:24px}
+.panel h3{margin:16px 0 6px;font-size:18px}
+ol.flow{margin:0;padding-left:1.4em;display:grid;gap:8px}
+ol.flow li b{color:var(--indigo)}
+.picked{list-style:none;padding:0;margin:10px 0;display:grid;gap:8px}
+.picked li{display:flex;gap:10px;align-items:center;justify-content:space-between;border:1px solid var(--line);border-radius:10px;padding:8px 12px}
+.picked .t{font-family:var(--serif);font-weight:700;min-width:0}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+
+/* 學習單（A4） */
+.sheets{display:grid;gap:16px}
+.a4box{position:relative;width:100%;overflow:hidden;border:1px solid var(--line);border-radius:6px;background:#fff}
+.a4{width:794px;height:1123px;background:#fff;color:#1a1a1a;padding:54px 62px 40px;display:flex;flex-direction:column;transform-origin:top left;font-family:var(--sans)}
+.a4 .hd{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:3px solid #23406b;padding-bottom:10px;margin-bottom:6px}
+.a4 h4{font-family:var(--serif);font-weight:900;font-size:34px;margin:0;letter-spacing:.06em;color:#23406b}
+.a4 .pg{font-size:15px;color:#666}
+.a4 .sub{font-size:17px;color:#333;margin:10px 0 4px}
+.a4 .item{flex:1;border-bottom:1px solid #ccc;padding:16px 0 10px;display:flex;flex-direction:column;gap:5px;min-height:0}
+.a4 .item:last-of-type{border-bottom:0}
+.a4 .h{font-family:var(--serif);font-weight:700;font-size:29px;line-height:1.35}
+.a4 .h b{color:#a8442e;margin-right:6px}
+.a4 .l{font-family:var(--lo);color:#23406b;font-size:19px}
+.a4 .m{font-size:17px}
+.a4 .q{font-size:17px;color:#a8442e;border:0;padding:0}
+.a4 .w{font-size:17px;margin-top:6px}
+.a4 .ln{border-bottom:1.5px dotted #888;height:34px}
+.a4 .empty{font-size:18px;color:#777;margin:auto}
+.a4 .foot{color:#777;font-size:13px;border-top:1px solid #ccc;padding-top:8px;display:flex;justify-content:space-between;gap:12px}
+.dl{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.dl .btn{font-size:16px}
+.dl-note{font-size:14px;color:var(--muted);margin:8px 0 0}
+
+.guide{display:grid;gap:20px}
+.guide section{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:22px}
+.guide p,.guide li{max-width:68ch}
+.guide table{border-collapse:collapse;width:100%;font-size:16px}
+.guide td,.guide th{border-bottom:1px solid var(--line);padding:8px;text-align:left;vertical-align:top}
+.tablewrap{overflow-x:auto}
+footer{color:var(--muted);font-size:14px;padding-block:24px;border-top:1px solid var(--line)}
+footer a{color:var(--indigo)}
+
+@media print{
+  body{background:#fff}
+  header.top,nav,.no-print,footer,.view:not(#v-lesson){display:none!important}
+  main.wrap{padding:0!important;max-width:none}
+  #v-lesson{display:block!important}
+  #v-lesson .two{display:block}
+  #v-lesson .panel:first-child{display:none}
+  .sets{display:none!important}
+  .a4box{border:0;height:auto!important;overflow:visible}
+  .a4{transform:none!important;width:210mm;height:297mm;overflow:hidden;break-after:page}
+  .a4box:last-child .a4{break-after:auto}
+  .sheets{display:block}
+  @page{size:A4;margin:0}
+}
+/* ---- 台語好詞庫：在俗諺站的版面上加的部分 ---- */
+.seal{font-size:21px}
+.sets{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:20px}
+.setbtn{display:flex;align-items:center;gap:14px;text-align:left;background:var(--paper);border:2px solid var(--line);border-radius:16px;padding:14px 18px;min-width:0}
+.setbtn .ico{font-size:40px;line-height:1;flex:none}
+.setbtn b{display:block;font-family:var(--serif);font-size:24px;line-height:1.25}
+.setbtn small{display:block;color:var(--muted);font-size:14px;line-height:1.4}
+.setbtn[aria-pressed="true"]{border-color:var(--brick);box-shadow:inset 0 0 0 2px var(--brick);background:var(--brick-2)}
+.setbtn[aria-pressed="true"] b{color:var(--brick)}
+@media (max-width:640px){.sets{gap:8px}.setbtn{flex-direction:column;gap:4px;padding:10px 6px;text-align:center}.setbtn .ico{font-size:30px}.setbtn b{font-size:19px}.setbtn b .n{display:block;margin:0!important}.setbtn small{display:none}}
+.chips.sub .chip{font-size:15px;padding:4px 12px}
+.chips .lab{color:var(--muted);font-size:14px;align-self:center;margin-right:2px}
+.card .emo{position:absolute;right:14px;top:30px;font-size:46px;line-height:1;pointer-events:none}
+.card.hasemo .han,.card.hasemo .lo,.card.hasemo .zh{padding-right:60px}
+.zh{margin:0;font-size:16px;color:var(--ink)}
+.zh b{color:var(--brick)}
+.ex{margin:0;font-size:15px;background:var(--bg);border-radius:10px;padding:8px 12px;display:grid;gap:2px}
+.ex .t{font-family:var(--serif);font-weight:700;font-size:17px}
+.ex .el{font-family:var(--lo);color:var(--indigo);font-size:15px}
+.ex .ez{color:var(--muted)}
+.tag.pat{background:var(--ok-2);color:var(--ok);font-family:var(--lo);letter-spacing:.06em}
+.tag.zod{background:#fdf1d6;color:#9a6a00}
+:root[data-theme="dark"] .tag.zod{background:#3a3020;color:var(--gold)}
+.stage .bigemo{font-size:calc(var(--z)*clamp(60px,12vh,150px));line-height:1;margin:0}
+.stage .bigzh{font-size:calc(var(--z)*clamp(26px,4vw,60px));font-weight:700;color:var(--brick);margin:0}
+.stage .bigex{font-size:calc(var(--z)*clamp(20px,2.8vw,42px));margin:0;max-width:26em;display:grid;gap:.3em}
+.stage .bigex .t{font-family:var(--serif);font-weight:700}
+.stage .bigex .el{font-family:var(--lo);color:var(--indigo);font-size:.75em}
+.stage .bigex .ez{color:var(--muted);font-size:.8em}
+.stage .bigmean.small{font-size:calc(var(--z)*clamp(20px,2.6vw,38px))}
+.opt .e{font-size:1.5em;line-height:1;flex:none}
+.opt .sub{display:block;font-family:var(--lo);font-weight:400;color:var(--indigo);font-size:.7em}
+.opts.grid2{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.quiz .bigemo{font-size:clamp(70px,12vw,160px);text-align:center;margin:0;line-height:1.1}
+#quiz.full .quiz .bigemo{font-size:calc(var(--z)*clamp(80px,16vh,200px))}
+.quiz .prompt .bl{display:inline-block;width:1em;border-bottom:5px solid var(--brick);margin:0 .06em;color:transparent}
+.a4 .h .e{float:right;font-size:40px;line-height:1}
+.a4 .x{font-size:16px;color:#333}
+.a4 .x i{font-style:normal;font-family:var(--lo);color:#23406b}
+</style>
+
+<header class="top">
+  <div class="wrap">
+    <div class="seal" aria-hidden="true"><span>台</span><span>語</span><span>好</span><span>詞</span></div>
+    <div class="brand">
+      <h1>台語好詞庫</h1>
+      <p><b>疊字・動物・水果</b>　教育部辭典用字・標準台羅・男聲真人錄音＋女聲合成・例句與帶領提問</p>
+    </div>
+    <button class="themebtn" id="themeBtn" type="button" aria-label="切換深色或淺色模式"></button>
+    <nav class="tabs" aria-label="主要區塊">
+      <a href="#browse" data-v="browse">查詞</a>
+      <a href="#play" data-v="play">玩遊戲</a>
+      <a href="#lesson" data-v="lesson">排一堂課</a>
+      <a href="#guide" data-v="guide">帶領方式</a>
+    </nav>
+  </div>
+  <div class="bagband" aria-hidden="true"></div>
+</header>
+
+<main class="wrap">
+  <div class="sets no-print" id="sets" role="group" aria-label="選詞庫"></div>
+
+  <!-- 查詞 -->
+  <section class="view" id="v-browse">
+    <div class="filters">
+      <div class="searchrow">
+        <input type="search" id="q" placeholder="搜尋漢字、台羅或華語，例如：紅、tsiáu、螢火蟲" aria-label="搜尋">
+        <button class="btn" id="rand" type="button">隨機 20 個</button>
+        <span class="voiceslot"></span>
+      </div>
+      <div class="chips" id="cats"></div>
+      <div class="chips sub" id="pats"></div>
+      <div class="toggles">
+        <label><input type="checkbox" id="fEx"> 只看有例句</label>
+        <label id="fPicWrap"><input type="checkbox" id="fPic"> 只看有圖</label>
+      </div>
+      <div class="count" id="count"></div>
+    </div>
+    <div class="grid" id="grid"></div>
+    <div class="more"><button class="btn big" id="moreBtn" type="button">再顯示 30 個</button></div>
+  </section>
+
+  <!-- 玩遊戲 -->
+  <section class="view" id="v-play" hidden>
+    <div class="modes" id="modes"></div>
+    <div class="setup">
+      <label>題目範圍 <select id="gScope"></select></label>
+      <span class="voiceslot"></span>
+      <label>題數 <select id="gNum"><option>5</option><option selected>10</option><option>15</option></select></label>
+      <button class="btn big primary" id="gStart" type="button">開始（全螢幕）</button>
+    </div>
+    <div id="quiz" tabindex="-1"></div>
+  </section>
+
+  <!-- 排一堂課 -->
+  <section class="view" id="v-lesson" hidden>
+    <div class="two">
+      <div class="panel">
+        <h2>這堂課的詞</h2>
+        <p class="count" id="pickInfo"></p>
+        <div class="row no-print">
+          <label>主題 <select id="lsCat"></select></label>
+          <button class="btn" id="autoPick" type="button">幫我挑 6 個</button>
+          <button class="btn" id="clearPick" type="button">清空</button>
+        </div>
+        <ul class="picked" id="picked"></ul>
+        <h3>60 分鐘流程建議</h3>
+        <ol class="flow" id="flow"></ol>
+        <div class="row no-print" style="margin-top:16px">
+          <button class="btn big" id="showLesson" type="button">投影這堂課</button>
+          <button class="btn big primary" id="printBtn" type="button" hidden>列印學習單</button>
+        </div>
+      </div>
+      <div>
+        <div class="sheets" id="sheet"></div>
+        <div class="no-print">
+          <div class="dl" id="dlBtns">
+            <button class="btn" id="dlPdf" type="button">下載 PDF 學習單</button>
+            <button class="btn" id="dlPptA4" type="button">下載 PPT 學習單（A4，可改字）</button>
+            <button class="btn" id="dlPpt169" type="button">下載 PPT 投影片（16:9，一詞一頁）</button>
+          </div>
+          <p class="dl-note" id="dlNote"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 帶領方式 -->
+  <section class="view guide" id="v-guide" hidden>
+    <section>
+      <h2>這個資料庫怎麼用</h2>
+      <p>三個詞庫的用字、台羅拼音、華語解釋和例句都取自教育部《臺灣台語常用詞辭典》。上方三個大按鈕可以切換「疊字」「動物」「水果」，查詞、遊戲、排課都跟著切換。</p>
+      <ul>
+        <li><b>疊字</b>：台語很愛用疊字形容，像「紅記記」「冷吱吱」「甜粅粅」。依講什麼分成顏色、味道、冷熱軟硬、聲音動作、心情樣子、快慢多少、四字語七類，也可以依疊法（AA、ABB、AAB、AABB）篩選。</li>
+        <li><b>動物</b>：家禽家畜、山林野獸、天頂鳥仔、水底海產、蟲仔、蛇龜水雞六類，另外標出十二生肖。有很多台語和華語差很多的說法，像「火金蛄」是螢火蟲、「田嬰」是蜻蜓。</li>
+        <li><b>水果</b>：依臺灣主要產季分春夏秋冬，另有一年四季都有的、外國來的。產季是大約的時間，各地品種不同會有差。</li>
+      </ul>
+    </section>
+    <section>
+      <h2>適合的對象與玩法</h2>
+      <div class="tablewrap"><table>
+        <tr><th>對象</th><th>建議玩法</th><th>目的</th></tr>
+        <tr><td>社區長者、日照、據點</td><td>動物、水果「聽台語選圖」；疊字「補疊字」</td><td>聽覺理解、長期記憶提取、懷舊聊天</td></tr>
+        <tr><td>輕度失智長者</td><td>只用有圖的題目、題數 5 題、先聽錄音再選</td><td>圖像加聲音雙重提示，降低挫折</td></tr>
+        <tr><td>祖孫代間活動</td><td>孫子看圖說華語，阿公阿媽說台語</td><td>長輩當老師，雙向教學</td></tr>
+        <tr><td>學童本土語課</td><td>看圖選台語、聽聲音猜、疊字造句</td><td>詞彙、聽力、台羅認讀</td></tr>
+      </table></div>
+    </section>
+    <section>
+      <h2>帶領小技巧</h2>
+      <ul>
+        <li>疊字可以「演」：唸「冷吱吱」時一起縮肩發抖，唸「笑咍咍」時一起大笑。動作加聲音，比只唸更記得住。</li>
+        <li>動物可以學叫聲，水果可以帶實物或圖卡讓長輩摸、聞，再說台語名字。</li>
+        <li>各地說法不同很正常，可以問「您那裡怎麼講？」長輩唸得跟錄音不一樣時不必糾正，辭典音是標準音，各地腔調都對。</li>
+        <li>投影大字模式：點整張卡片就放大。鍵盤 ← → 換詞、空白鍵看意思與例句、P 播放、＋／− 調字級、Esc 離開。</li>
+        <li>聲音可切換：男聲是教育部辭典真人錄音；女聲是意傳科技台語語音合成（AI），偶爾變調不自然，以男聲為準。</li>
+      </ul>
+    </section>
+    <section>
+      <h2>資料來源與授權</h2>
+      <p>詞目、台羅、釋義、例句與真人錄音來自<a href="https://sutian.moe.edu.tw/" target="_blank" rel="noopener">教育部臺灣台語常用詞辭典</a>，依其創用 CC 姓名標示─禁止改作授權使用；資料整理參考 g0v <a href="https://github.com/g0v/moedict-data-twblg" target="_blank" rel="noopener">moedict-data-twblg</a>。女聲由<a href="https://hapsing.ithuan.tw/" target="_blank" rel="noopener">意傳科技台語語音合成</a>依辭典台羅產生。圖示使用裝置內建的表情符號，只是示意。分類、產季、帶領提問由愛迪樂職能治療所整理。</p>
+      <p>少數詞辭典只收華語對照、沒有解釋（例如草莓、海龜、無尾熊），解釋是這裡補寫的；「釋迦」辭典只收佛號，這裡借同音詞當水果名。</p>
+      <p>同系列：<a href="https://mattsue1003.github.io/taigi-proverb-lessons/" target="_blank" rel="noopener">台語俗諺教案庫</a>（388 則俗諺）。</p>
+    </section>
+  </section>
+</main>
+
+<footer class="wrap">資料：教育部臺灣台語常用詞辭典（CC BY-ND 3.0 TW）・女聲：意傳科技・整理：鍾孟修 職能治療師</footer>
+
+<div class="stage" id="stage" hidden role="dialog" aria-modal="true" aria-label="投影大字" tabindex="-1">
+  <div class="bar">
+    <span class="count" id="stPos"></span>
+    <span class="row"><span class="voiceslot"></span><button class="btn" id="stMinus" type="button" aria-label="字變小">A−</button><button class="btn" id="stPlus" type="button" aria-label="字變大">A＋</button><button class="btn" id="stClose" type="button">離開（Esc）</button></span>
+  </div>
+  <div class="body">
+    <p class="bigemo" id="stEmo"></p>
+    <p class="bighan" id="stHan"></p>
+    <p class="biglo" id="stLo"></p>
+    <p class="bigzh" id="stZh" hidden></p>
+    <p class="bigmean" id="stMean" hidden></p>
+    <div class="bigex" id="stEx" hidden></div>
+    <p class="bigq" id="stQ" hidden></p>
+  </div>
+  <div class="ctrl">
+    <button class="btn big" id="stPrev" type="button">← 上一個</button>
+    <button class="btn big play" id="stPlay" type="button">▶ 聽錄音</button>
+    <button class="btn big primary" id="stShow" type="button">看意思</button>
+    <button class="btn big" id="stNext" type="button">下一個 →</button>
+  </div>
+</div>
+
+<script>
+(function(){
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const SETS={red:{name:'疊字',ico:'🔁',desc:'紅記記、冷吱吱、笑咍咍'},ani:{name:'動物',ico:'🐓',desc:'火金蛄、田嬰、厝角鳥仔'},fru:{name:'水果',ico:'🍉',desc:'王梨、檨仔、菝仔'}};
+const PATN={AA:'AA',ABB:'ABB',AAB:'AAB',AABB:'AABB',X:'其他四字'};
+const patKey=p=>['AA','ABB','AAB','AABB'].includes(p)?p:'X';
+let ITEMS,CATS,byId={};
+let SET=store.get('twd-set','red');if(!SETS[SET])SET='red';
+let state={cat:'all',pat:'all',q:'',ex:false,pic:false,shown:30};
+let picked=store.get('twd-picked',[]);
+/* 深色／淺色切換：預設淺色 */
+(function(){const root=document.documentElement,btn=document.getElementById('themeBtn');
+  const sun='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>';
+  const moon='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>';
+  let saved=null;try{saved=localStorage.getItem('twd-theme')}catch(e){}
+  if(saved==='dark'||saved==='light')root.setAttribute('data-theme',saved);
+  const isDark=()=>root.getAttribute('data-theme')==='dark';
+  const draw=()=>{btn.innerHTML=isDark()?sun+'淺色模式':moon+'深色模式'};
+  btn.addEventListener('click',()=>{const t=isDark()?'light':'dark';root.setAttribute('data-theme',t);try{localStorage.setItem('twd-theme',t)}catch(e){}draw()});
+  draw();})();
+/* ---------- 聲音：男聲 am、女聲 af 都打包在 packs/ ---------- */
+const audio=new Audio();
+let voice=store.get('twd-voice','m');
+const hasAudio=it=>!!(it&&(it.am||it.af));
+const packs={};
+function packURL(prefix,f){const[k,o,l]=f;const key=prefix+k;return(packs[key]||(packs[key]=fetch('packs/'+key+'.mp3').then(r=>{if(!r.ok)throw new Error('pack');return r.arrayBuffer()}).catch(e=>{delete packs[key];throw e}))).then(b=>URL.createObjectURL(new Blob([b.slice(o,o+l)],{type:'audio/mpeg'})))}
+let playTok=0,lastBlob=null;
+function stopAudio(){playTok++;audio.pause()}
+function play(it){if(!hasAudio(it))return;const t=++playTok;audio.pause();
+  const go=u=>{if(t!==playTok){URL.revokeObjectURL(u);return}if(lastBlob)URL.revokeObjectURL(lastBlob);lastBlob=u;audio.src=u;audio.currentTime=0;audio.play().catch(()=>{})};
+  const first=voice==='f'?['f',it.af]:['m',it.am],second=voice==='f'?['m',it.am]:['f',it.af];
+  const a=first[1]?first:second,b=first[1]?second:null;
+  packURL(a[0],a[1]).then(go).catch(()=>{if(b&&b[1])packURL(b[0],b[1]).then(go).catch(()=>{})})}
+function voiceHTML(){return `<span class="voice" role="group" aria-label="聲音"><button type="button" data-voice="m" aria-pressed="${voice==='m'}">男聲・真人</button><button type="button" data-voice="f" aria-pressed="${voice==='f'}">女聲・AI</button></span>`}
+function drawVoices(){document.querySelectorAll('.voiceslot').forEach(el=>el.innerHTML=voiceHTML())}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-voice]');if(!b)return;voice=b.dataset.voice;store.set('twd-voice',voice);drawVoices();const st=document.getElementById('stage');if(st&&!st.hidden)play(SL[SI])});
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const norm=s=>s.normalize('NFD').replace(/[̀-ͯ͘]/g,'').toLowerCase();
+const catName=it=>CATS[it.set][it.cat];
+const inSet=()=>ITEMS.filter(i=>i.set===SET);
+
+fetch('data.json').then(r=>r.json()).then(d=>{
+  ITEMS=d.items;CATS=d.cats;ITEMS.forEach((i,k)=>{i.n=k;byId[i.id]=i;i._s=norm([i.han,i.lo,i.zh,i.mean,i.ex?i.ex.zh:''].join(' '))});
+  picked=picked.filter(id=>byId[id]);
+  drawVoices();drawSets();initBrowse();initPlay();initLesson();route();
+});
+
+/* ---------- 詞庫切換 ---------- */
+function drawSets(){
+  $('#sets').innerHTML=Object.entries(SETS).map(([k,s])=>`<button class="setbtn" type="button" data-set="${k}" aria-pressed="${SET===k}"><span class="ico" aria-hidden="true">${s.ico}</span><span><b>${s.name}<span class="n" style="font-family:var(--sans);font-size:15px;color:var(--muted);font-weight:500;margin-left:8px">${ITEMS.filter(i=>i.set===k).length}</span></b><small>${s.desc}</small></span></button>`).join('');
+}
+$('#sets').addEventListener('click',e=>{const b=e.target.closest('[data-set]');if(!b||b.dataset.set===SET)return;SET=b.dataset.set;store.set('twd-set',SET);
+  state={cat:'all',pat:'all',q:$('#q').value,ex:$('#fEx').checked,pic:$('#fPic').checked,shown:30};drawSets();setChanged()});
+function setChanged(){catChips();renderGrid();drawModes();scopeOptions($('#gScope'));scopeOptions($('#lsCat'));$('#quiz').innerHTML='';G=null;drawFlow();
+  $('#fPicWrap').hidden=SET==='red';$('#q').placeholder=SET==='red'?'搜尋漢字、台羅或意思，例如：紅、sio、熱':SET==='ani'?'搜尋漢字、台羅或華語，例如：雞、tsiáu、螢火蟲':'搜尋漢字、台羅或華語，例如：梨、kam、芒果'}
+
+/* ---------- 路由 ---------- */
+function route(){
+  if(!$('#stage').hidden)closeStage();
+  if($('#quiz').classList.contains('full'))exitFull();
+  const v=(location.hash||'#browse').slice(1);
+  const ok=['browse','play','lesson','guide'].includes(v)?v:'browse';
+  $$('.view').forEach(s=>s.hidden=s.id!=='v-'+ok);
+  $('#sets').hidden=ok==='guide';
+  $$('nav.tabs a').forEach(a=>a.setAttribute('aria-current',a.dataset.v===ok?'page':'false'));
+  if(ok==='lesson')renderLesson();
+}
+addEventListener('hashchange',route);
+
+/* ---------- 查詞 ---------- */
+function filtered(){
+  const q=norm(state.q.trim());
+  const r=inSet().filter(i=>(state.cat==='all'||(state.cat==='zod'?i.zod:i.cat===state.cat))&&(state.pat==='all'||patKey(i.p)===state.pat)&&(!state.ex||i.ex)&&(!state.pic||i.emo)&&(!q||i._s.includes(q)));
+  if(q)return r;
+  // 預設排序：照分類順序；疊字 ABB 最前面，有例句、有圖的優先
+  const co=Object.keys(CATS[SET]),po=['ABB','AAB','AABB','AA','X'];
+  return r.slice().sort((a,b)=>(SET==='fru'?(!!b.emo-!!a.emo):0)||(co.indexOf(a.cat)-co.indexOf(b.cat))||(po.indexOf(patKey(a.p))-po.indexOf(patKey(b.p)))||(!!b.ex-!!a.ex)||(!!b.emo-!!a.emo)||(a.n-b.n));
+}
+function catChips(){
+  const base=inSet();const keys=['all',...Object.keys(CATS[SET]).filter(k=>base.some(i=>i.cat===k))];if(SET==='ani')keys.push('zod');
+  const cnt=k=>k==='all'?base.length:k==='zod'?base.filter(i=>i.zod).length:base.filter(i=>i.cat===k).length;
+  $('#cats').innerHTML=keys.map(k=>`<button class="chip" type="button" data-c="${k}" aria-pressed="${state.cat===k}">${k==='all'?'全部':k==='zod'?'十二生肖':CATS[SET][k]}<span class="n">${cnt(k)}</span></button>`).join('');
+  if(SET==='red'){const pk=['all','AA','ABB','AAB','AABB','X'];
+    $('#pats').innerHTML='<span class="lab">疊法</span>'+pk.map(k=>`<button class="chip" type="button" data-p="${k}" aria-pressed="${state.pat===k}">${k==='all'?'不限':PATN[k]}<span class="n">${k==='all'?base.length:base.filter(i=>patKey(i.p)===k).length}</span></button>`).join('');$('#pats').hidden=false}
+  else{$('#pats').innerHTML='';$('#pats').hidden=true}
+}
+function exHTML(x,cls='ex'){return x?`<div class="${cls}"><span class="t">${esc(x.t)}</span><span class="el">${esc(x.lo)}</span><span class="ez">${esc(x.zh)}</span></div>`:''}
+function cardHTML(i){
+  const on=picked.includes(i.id);
+  return `<article class="card ${i.emo?'hasemo':''}" data-id="${i.id}" tabindex="0" role="button" aria-label="放大：${esc(i.han)}">
+    <div class="meta"><span><span class="tag">${catName(i)}</span> ${i.set==='red'?`<span class="tag pat">${esc(i.p)}</span>`:''} ${i.zod?'<span class="tag zod">生肖</span>':''}</span><span class="zoom">點卡片放大</span></div>
+    ${i.emo?`<span class="emo" aria-hidden="true">${i.emo}</span>`:''}
+    <p class="han">${esc(i.han)}</p>
+    <p class="lo">${esc(i.lo)}</p>
+    ${i.zh&&i.zh!==i.han?`<p class="zh">華語：<b>${esc(i.zh)}</b></p>`:''}
+    <p class="mean">${esc(i.mean)}</p>
+    ${exHTML(i.ex)}
+    <p class="q"><b>帶領提問</b>　${esc(i.q)}</p>
+    <div class="actions">
+      <button class="btn play" type="button" data-act="play" ${hasAudio(i)?'':'disabled title="這個詞沒有錄音"'}>▶ 聽</button>
+      <button class="btn ${on?'on':''}" type="button" data-act="pick">${on?'✓ 已加入課程':'＋ 加入課程'}</button>
+      ${i.su?`<a class="btn" href="https://sutian.moe.edu.tw/zh-hant/su/${i.su}/" target="_blank" rel="noopener">辭典</a>`:''}
+    </div></article>`;
+}
+let LIST=[];
+function renderGrid(){
+  LIST=filtered();
+  $('#count').textContent=`找到 ${LIST.length} 個`;
+  $('#grid').innerHTML=LIST.length?LIST.slice(0,state.shown).map(cardHTML).join(''):'<p class="empty">沒有符合的詞，換個關鍵字試試。</p>';
+  $('#moreBtn').hidden=LIST.length<=state.shown;
+}
+function initBrowse(){
+  setChanged();
+  $('#cats').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;state.cat=b.dataset.c;state.shown=30;catChips();renderGrid()});
+  $('#pats').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;state.pat=b.dataset.p;state.shown=30;catChips();renderGrid()});
+  let t;$('#q').addEventListener('input',e=>{clearTimeout(t);t=setTimeout(()=>{state.q=e.target.value;state.shown=30;renderGrid()},150)});
+  $('#fEx').addEventListener('change',e=>{state.ex=e.target.checked;renderGrid()});
+  $('#fPic').addEventListener('change',e=>{state.pic=e.target.checked;renderGrid()});
+  $('#moreBtn').addEventListener('click',()=>{state.shown+=30;renderGrid()});
+  $('#rand').addEventListener('click',()=>{const l=filtered();if(l.length)openStage(shuffle(l).slice(0,20),0)});
+  $('#grid').addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.classList.contains('card')){e.preventDefault();const it=byId[e.target.dataset.id];openStage(LIST,LIST.indexOf(it))}});
+  $('#grid').addEventListener('click',e=>{
+    const c=e.target.closest('.card');if(!c)return;const it=byId[c.dataset.id];const a=e.target.closest('[data-act]');
+    if(!a){if(e.target.closest('a'))return;openStage(LIST,LIST.indexOf(it));return}
+    if(a.dataset.act==='play')play(it);
+    if(a.dataset.act==='pick'){togglePick(it.id);const on=picked.includes(it.id);a.classList.toggle('on',on);a.textContent=on?'✓ 已加入課程':'＋ 加入課程'}
+  });
+}
+function togglePick(id){picked=picked.includes(id)?picked.filter(x=>x!==id):[...picked,id];store.set('twd-picked',picked)}
+
+/* ---------- 投影大字：按「看意思」依序出現 華語/意思 → 例句 → 提問 ---------- */
+let SL=[],SI=0,SS=0,stageRet=null;
+function openStage(list,i){if(!list.length)return;stageRet=document.activeElement;SL=list;SI=Math.max(0,i);$('#stage').hidden=false;document.body.style.overflow='hidden';drawStage();$('#stage').focus()}
+function drawStage(){
+  const it=SL[SI];$('#stPos').textContent=`${SI+1} / ${SL.length}　${SETS[it.set].name}・${catName(it)}`;
+  $('#stEmo').textContent=it.emo||'';$('#stEmo').hidden=!it.emo;
+  $('#stHan').textContent=it.han;$('#stLo').textContent=it.lo;
+  $('#stZh').textContent=it.zh&&it.zh!==it.han?'華語：'+it.zh:'';
+  $('#stMean').textContent=it.mean;$('#stMean').classList.toggle('small',it.mean.length>40);
+  $('#stEx').innerHTML=it.ex?`<span class="t">${esc(it.ex.t)}</span><span class="el">${esc(it.ex.lo)}</span><span class="ez">${esc(it.ex.zh)}</span>`:'';
+  $('#stQ').textContent='聊一聊：'+it.q;
+  SS=0;['#stZh','#stMean','#stEx','#stQ'].forEach(k=>$(k).hidden=true);$('#stShow').textContent='看意思';
+  $('#stPlay').disabled=!hasAudio(it);
+}
+function stageShow(){const it=SL[SI];
+  const steps=[()=>{$('#stZh').hidden=!$('#stZh').textContent;$('#stMean').hidden=false},...(it.ex?[()=>{$('#stMean').hidden=true;$('#stEx').hidden=false}]:[]),()=>{$('#stQ').hidden=false}];
+  if(SS<steps.length){steps[SS]();SS++}
+  $('#stShow').textContent=SS>=steps.length?'已全部顯示':(it.ex&&SS===1?'看例句':'看提問');
+}
+function closeStage(){$('#stage').hidden=true;document.body.style.overflow='';stopAudio();if(stageRet&&stageRet.focus)try{stageRet.focus()}catch(e){}stageRet=null}
+$('#stClose').onclick=closeStage;
+let Z=store.get('twd-zoom',1);const setZ=z=>{Z=Math.min(1.5,Math.max(.7,z));$('#stage').style.setProperty('--z',Z);store.set('twd-zoom',Z)};setZ(Z);
+$('#stPlus').onclick=()=>setZ(Z+.1);$('#stMinus').onclick=()=>setZ(Z-.1);
+$('#stPrev').onclick=()=>{SI=(SI-1+SL.length)%SL.length;drawStage()};
+$('#stNext').onclick=()=>{SI=(SI+1)%SL.length;drawStage()};
+$('#stPlay').onclick=()=>play(SL[SI]);
+$('#stShow').onclick=stageShow;
+addEventListener('keydown',e=>{
+  if($('#stage').hidden)return;
+  if(e.key==='Escape')closeStage();
+  else if(e.key==='ArrowRight'||e.key==='PageDown'){e.preventDefault();$('#stNext').click()}
+  else if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();$('#stPrev').click()}
+  else if(e.key===' '||(e.key==='Enter'&&e.target===$('#stage'))){e.preventDefault();stageShow()}
+  else if(e.key==='p'||e.key==='P')play(SL[SI]);
+  else if(e.key==='+'||e.key==='=')$('#stPlus').click();
+  else if(e.key==='-')$('#stMinus').click();
+});
+
+/* ---------- 遊戲 ---------- */
+const MODES={
+  red:[['fill','補疊字','看一半，選出疊的那兩個字'],['mean','猜意思','看疊字、聽錄音，選出意思'],['find','看意思找台語','看華語意思，選出對的疊字'],['ear','聽聲音猜','只聽錄音，選出是哪一個']],
+  ani:[['ear','聽台語選動物','聽錄音，選出是哪一種動物'],['pic','看圖說台語','看圖和華語，選出台語怎麼講'],['say','台語考華語','看台語、聽錄音，選出華語名'],['find','看描述猜動物','看辭典解釋，猜是哪一種']],
+  fru:[['ear','聽台語選水果','聽錄音，選出是哪一種水果'],['pic','看圖說台語','看圖和華語，選出台語怎麼講'],['say','台語考華語','看台語、聽錄音，選出華語名'],['find','看描述猜水果','看辭典解釋，猜是哪一種']]};
+let mode=null,G=null;
+function drawModes(){const ms=MODES[SET];if(!ms.some(m=>m[0]===mode))mode=ms[0][0];
+  $('#modes').innerHTML=ms.map(([k,b,s])=>`<button class="mode" data-m="${k}" aria-pressed="${mode===k}" type="button"><b>${b}</b><span>${s}</span></button>`).join('')}
+function scopeOptions(sel){
+  sel.innerHTML='<option value="all">全部主題</option>'+(SET==='ani'?'<option value="zod">十二生肖</option>':'')+(SET!=='red'?'<option value="pic">只用有圖的</option>':'')+Object.entries(CATS[SET]).filter(([k])=>inSet().some(i=>i.cat===k)).map(([k,v])=>`<option value="${k}">${v}</option>`).join('');
+}
+const FILLP=['ABB','AAB','AABB','AAA','AABC','ABCC'];
+function blankIdx(it){const h=[...it.han],c={};h.forEach(x=>c[x]=(c[x]||0)+1);return h.map((x,i)=>c[x]>1?i:-1).filter(i=>i>=0)}
+const fillAns=it=>blankIdx(it).map(i=>[...it.han][i]).join('');
+function pool(scope){
+  let p=inSet();
+  if(scope==='zod')p=p.filter(i=>i.zod);else if(scope==='pic')p=p.filter(i=>i.emo);else if(scope!=='all')p=p.filter(i=>i.cat===scope);
+  if(mode==='fill')p=p.filter(i=>FILLP.includes(i.p));
+  if(mode==='ear'||mode==='say'||mode==='mean')p=p.filter(hasAudio);
+  if(mode==='find')p=p.filter(i=>i.mean.length>=4);
+  return p;
+}
+function initPlay(){
+  $('#modes').addEventListener('click',e=>{const b=e.target.closest('.mode');if(!b)return;mode=b.dataset.m;$$('.mode').forEach(x=>x.setAttribute('aria-pressed',x===b));$('#quiz').innerHTML=''});
+  $('#gStart').onclick=startGame;
+  $('#quiz').addEventListener('click',onQuiz);
+}
+// 選項欄位：疊字 fill=補的字、mean=意思、其他=漢字；動物水果 ear/say=華語＋圖、pic/find=漢字
+function optField(){if(SET==='red')return mode==='fill'?'fill':mode==='mean'?'mean':'han';return(mode==='ear'||mode==='say')?'zh':'han'}
+const val=(x,f)=>f==='fill'?fillAns(x):x[f];
+function distractors(it,f,src){
+  const words=new Set(ITEMS.map(x=>x.han));
+  const ok=x=>{if(x.id===it.id)return false;const v=val(x,f);if(!v||v===val(it,f)||x.mean===it.mean||x.zh&&x.zh===it.zh&&it.set!=='red')return false;
+    if(f==='fill'){if(x.p!==it.p)return false;const h=[...it.han],bi=blankIdx(it),vv=[...v];bi.forEach((i,k)=>h[i]=vv[k]);if(words.has(h.join('')))return false}
+    return true};
+  let others=src.filter(ok);if(others.length<2)others=inSet().filter(x=>(f!=='fill'||FILLP.includes(x.p))&&ok(x));
+  if(SET!=='red'&&(mode==='ear'||mode==='say'||mode==='pic')&&it.emo){const pe=others.filter(x=>x.emo);if(pe.length>=2)others=pe}
+  const sameCat=shuffle(others.filter(x=>x.cat===it.cat)),rest=shuffle(others.filter(x=>x.cat!==it.cat));
+  const pick=[];for(const x of [...sameCat,...rest]){if(pick.length===2)break;if(pick.some(p=>val(p,f)===val(x,f)||(x.emo&&p.emo===x.emo)))continue;if(it.emo&&x.emo===it.emo)continue;pick.push(x)}
+  return pick;
+}
+function startGame(){
+  let p=pool($('#gScope').value);
+  if(p.length<3){const s=$('#gScope');s.value='all';p=pool('all')}
+  const n=+$('#gNum').value,f=optField();
+  G={f,qs:shuffle(p).slice(0,n).map(it=>({it,opts:shuffle([it,...distractors(it,f,p)])})),i:0,score:0,answered:false};
+  enterFull();drawQ();
+}
+const qbar=()=>`<div class="qbar"><span class="voiceslot">${voiceHTML()}</span><span class="row"><button class="btn" data-q="zm" type="button" aria-label="字變小">A−</button><button class="btn" data-q="zp" type="button" aria-label="字變大">A＋</button><button class="btn" data-q="exit" type="button">離開全螢幕（Esc）</button></span></div>`;
+let QZ=store.get('twd-qzoom',1);const setQZ=z=>{QZ=Math.min(1.4,Math.max(.7,z));$('#quiz').style.setProperty('--z',QZ);store.set('twd-qzoom',QZ)};
+function enterFull(){const q=$('#quiz');q.classList.add('full');document.body.style.overflow='hidden';setQZ(QZ);try{const r=document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen();r&&r.catch&&r.catch(()=>{})}catch(e){}}
+document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&$('#quiz').classList.contains('full'))exitFull()});
+function exitFull(){$('#quiz').classList.remove('full');document.body.style.overflow='';stopAudio();try{document.fullscreenElement&&document.exitFullscreen().catch(()=>{})}catch(e){}}
+const KA=['1','2','3'];
+function optHTML(o,f){
+  if(f==='zh')return `${o.emo?`<span class="e" aria-hidden="true">${o.emo}</span>`:''}<span>${esc(o.zh||o.han)}</span>`;
+  if(f==='han')return `<span>${esc(o.han)}${SET!=='red'||mode!=='ear'?`<span class="sub">${esc(o.lo)}</span>`:''}</span>`;
+  if(f==='fill')return `<span>${esc(fillAns(o))}</span>`;
+  return `<span>${esc(o.mean)}</span>`;
+}
+function drawQ(){
+  stopAudio();const q=G.qs[G.i];if(!q)return drawEnd();const it=q.it,f=G.f;
+  let top='',prompt='',hint='',small=false,play1=hasAudio(it);
+  if(SET==='red'){
+    if(mode==='fill'){const bi=blankIdx(it);prompt=[...it.han].map((c,i)=>bi.includes(i)?'<span class="bl">字</span>':esc(c)).join('');hint='意思：'+esc(it.mean);play1=false}
+    if(mode==='mean'){prompt=esc(it.han);hint='這個疊字是什麼意思？'}
+    if(mode==='find'){prompt=esc(it.mean);small=true;hint='台語怎麼講？';play1=false}
+    if(mode==='ear'){prompt='聽聽看';hint='按「再聽一次」，選出您聽到的那個'}
+  }else{
+    const what=SET==='ani'?'動物':'水果';
+    if(mode==='ear'){prompt='聽聽看';hint=`這是哪一種${what}？`}
+    if(mode==='pic'){top=it.emo?`<p class="bigemo" aria-hidden="true">${it.emo}</p>`:'';prompt=esc(it.zh||it.han);hint='台語怎麼講？';play1=false;small=!it.emo&&false}
+    if(mode==='say'){prompt=esc(it.han);hint='華語叫做什麼？'}
+    if(mode==='find'){prompt=esc(it.mean.length>60?it.mean.slice(0,60)+'…':it.mean);small=true;hint=`這是哪一種${what}？`;play1=false}
+  }
+  $('#quiz').innerHTML=`<div class="quiz">${qbar()}
+    <div class="prog"><span>第 ${G.i+1} / ${G.qs.length} 題</span><span>答對 ${G.score}</span></div>
+    ${top}<p class="prompt ${small?'small':''}">${prompt}</p>
+    <p class="hint">${hint}</p>
+    ${play1?`<div class="row" style="justify-content:center"><button class="btn big play" data-q="play" type="button">▶ ${mode==='ear'?'再聽一次':'聽錄音'}</button></div>`:''}
+    <div class="opts">${q.opts.map((o,k)=>`<button class="opt ${f==='mean'?'':'serif'}" type="button" data-q="ans" data-k="${k}"><span class="k">${KA[k]}</span>${optHTML(o,f)}</button>`).join('')}</div>
+    <div id="rv"></div></div>`;
+  G.answered=false;$('#quiz').focus({preventScroll:true});
+  if(mode==='ear'){const t=playTok;setTimeout(()=>{if(t===playTok)play(it)},250)}
+}
+function onQuiz(e){
+  const b=e.target.closest('[data-q]');if(!b)return;const q=G&&G.qs[G.i];
+  if(b.dataset.q==='play')play(q.it);
+  if(b.dataset.q==='ans'&&!G.answered){
+    G.answered=true;const o=q.opts[+b.dataset.k];const right=o.id===q.it.id;if(right)G.score++;
+    $$('.opt').forEach((x,k)=>{if(q.opts[k].id===q.it.id)x.classList.add('right');else if(x===b)x.classList.add('wrong')});
+    const it=q.it;
+    $('#rv').innerHTML=`<div class="reveal"><p class="hint">${right?'答對了！':'沒關係，正確答案是綠色那個。'}</p>
+      <p class="han">${it.emo?esc(it.emo)+' ':''}${esc(it.han)}</p><p class="lo">${esc(it.lo)}</p>${it.zh&&it.zh!==it.han?`<p class="mean">華語：${esc(it.zh)}</p>`:`<p class="mean">${esc(it.mean)}</p>`}<p class="q">聊一聊：${esc(it.q)}</p>
+      <div class="row" style="justify-content:center">${hasAudio(it)?'<button class="btn big" data-q="play" type="button">▶ 聽錄音</button>':''}<button class="btn big primary" data-q="next" type="button">${G.i+1<G.qs.length?'下一題':'看成績'}</button></div></div>`;
+    if(hasAudio(it)&&mode!=='ear')play(it);
+    $('#rv').scrollIntoView({behavior:'smooth',block:'end'});
+  }
+  if(b.dataset.q==='next'){G.i++;drawQ();$('#quiz').scrollTop=0}
+  if(b.dataset.q==='again')startGame();
+  if(b.dataset.q==='exit')exitFull();
+  if(b.dataset.q==='zp')setQZ(QZ+.1);
+  if(b.dataset.q==='zm')setQZ(QZ-.1);
+}
+function drawEnd(){
+  const n=G.qs.length,s=G.score;const msg=s===n?'全對！真正台語通':s>=n*.6?'真厲害，記性真好':'越玩越熟，再來一輪';
+  $('#quiz').innerHTML=`<div class="quiz">${qbar()}<p class="score">${s} / ${n}</p><p class="prompt small">${msg}</p>
+    <div class="row" style="justify-content:center"><button class="btn big primary" data-q="again" type="button">再玩一輪</button></div></div>`;
+}
+addEventListener('keydown',e=>{
+  if(!$('#stage').hidden||!G||$('#v-play').hidden||e.target.matches('input,select'))return;
+  if(e.key==='Escape'&&$('#quiz').classList.contains('full')){exitFull();return}
+  const k=KA.indexOf(e.key);if(k>=0){const b=$$('.opt')[k];if(b)b.click()}
+  if(e.key==='Enter'){const n=document.querySelector('[data-q="next"],[data-q="again"]');if(n){e.preventDefault();n.click()}else if($('#quiz').classList.contains('full')&&!e.target.closest('#quiz'))e.preventDefault()}
+});
+
+/* ---------- 排一堂課（可以混三個詞庫） ---------- */
+const FLOW={
+  red:['暖身 10 分|放一個疊字錄音，請大家跟著唸，一邊做動作。','認識 15 分|點詞卡開投影大字，唸、講意思、看例句。','遊戲 15 分|到「玩遊戲」玩補疊字或聽聲音猜。','聊天 15 分|用帶領提問，請長輩用疊字形容自己的經驗。','收尾 5 分|每人選一個最喜歡的疊字，寫在學習單、造一句。'],
+  ani:['暖身 10 分|學動物叫，請大家猜是什麼動物，再說台語名字。','認識 15 分|投影大字一個一個看圖、聽錄音、跟著唸。','遊戲 15 分|到「玩遊戲」玩聽台語選動物或看圖說台語。','聊天 15 分|用帶領提問聊以前養過、看過、抓過的動物。','收尾 5 分|在學習單畫一隻最喜歡的動物，寫台語名字。'],
+  fru:['暖身 10 分|帶一兩樣當季水果，讓大家摸、聞，猜台語名字。','認識 15 分|投影大字一個一個看圖、聽錄音、跟著唸。','遊戲 15 分|到「玩遊戲」玩聽台語選水果或看圖說台語。','聊天 15 分|用帶領提問聊以前吃水果、買水果的回憶。','收尾 5 分|在學習單畫一樣最喜歡的水果，寫台語名字。']};
+function drawFlow(){$('#flow').innerHTML=FLOW[SET].map(s=>{const[a,b]=s.split('|');return `<li><b>${a}</b>　${b}</li>`}).join('')}
+function initLesson(){
+  drawFlow();
+  $('#autoPick').onclick=()=>{
+    const s=$('#lsCat').value;let p=inSet();
+    p=s==='all'?p:s==='zod'?p.filter(i=>i.zod):s==='pic'?p.filter(i=>i.emo):p.filter(i=>i.cat===s);
+    const good=i=>hasAudio(i)&&(i.ex||i.emo);
+    picked=[...shuffle(p.filter(good)),...shuffle(p.filter(i=>!good(i)))].slice(0,6).map(i=>i.id);store.set('twd-picked',picked);renderLesson();
+  };
+  $('#clearPick').onclick=()=>{picked=[];store.set('twd-picked',picked);renderLesson()};
+  $('#picked').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const id=b.dataset.id;
+    if(b.dataset.a==='rm'){togglePick(id);renderLesson()}if(b.dataset.a==='play')play(byId[id])});
+  $('#showLesson').onclick=()=>{const l=lessonList();if(l.length)openStage(l,0)};
+  const top=(()=>{try{return window.self===window.top}catch(e){return false}})();
+  $('#printBtn').hidden=!top;$('#printBtn').onclick=()=>window.print();
+  const PAGES='https://mattsue1003.github.io/taigi-word-db/#lesson';
+  if(!top){$('#dlBtns').hidden=true;$('#dlNote').innerHTML=`列印與下載 PDF／PPT 請到 <a href="${PAGES}" target="_blank" rel="noopener">GitHub Pages 版</a>（這裡的瀏覽器不允許下載）。`}
+  else $('#dlNote').textContent='每頁 3 個詞。PPT 檔可在 PowerPoint、Keynote 或 Google 簡報打開修改文字。';
+  $('#dlPdf').onclick=()=>exportPDF();$('#dlPptA4').onclick=()=>exportPPT('a4');$('#dlPpt169').onclick=()=>exportPPT('169');
+  new ResizeObserver(fitSheets).observe($('#sheet'));
+}
+const lessonList=()=>picked.map(id=>byId[id]).filter(Boolean);
+function renderLesson(){
+  const l=lessonList();
+  $('#pickInfo').textContent=l.length?`已選 ${l.length} 個（建議 4～8 個，三個詞庫可以混著選）`:'還沒選。上面選好主題按「幫我挑 6 個」，或到「查詞」按「＋ 加入課程」。';
+  $('#picked').innerHTML=l.map(i=>`<li><span class="t">${i.emo?i.emo+' ':''}${esc(i.han)} <span class="tag">${SETS[i.set].name}</span></span><span class="row" style="flex:none">${hasAudio(i)?`<button class="btn" data-a="play" data-id="${i.id}" type="button" aria-label="播放">▶</button>`:''}<button class="btn" data-a="rm" data-id="${i.id}" type="button" aria-label="移除">✕</button></span></li>`).join('');
+  $('#showLesson').disabled=!l.length;
+  $('#sheet').innerHTML=pagesHTML(l);fitSheets();
+  ['#dlPdf','#dlPptA4','#dlPpt169'].forEach(k=>$(k).disabled=!l.length);
+}
+/* ---------- 學習單 ---------- */
+const PER=3;
+const chunk=l=>{const o=[];for(let i=0;i<l.length;i+=PER)o.push(l.slice(i,i+PER));return o};
+const sheetTitle=l=>{const s=[...new Set(l.map(i=>i.set))];return '台語'+(s.length===1?SETS[s[0]].name:'好詞')+'學習單'};
+const doLine=i=>i.set==='red'?'用這個詞造一句：':'畫畫看，或寫下我的回憶：';
+function pageHTML(items,p,n,start,title){
+  return `<div class="a4"><div class="hd"><h4>${esc(title)}</h4><span class="pg">第 ${p} / ${n} 頁</span></div>
+  <p class="sub">姓名＿＿＿＿＿＿＿＿＿＿　日期＿＿＿＿＿＿＿＿</p>
+  ${items.length?items.map((i,k)=>`<div class="item"><div class="h">${i.emo?`<span class="e">${i.emo}</span>`:''}<b>${start+k+1}</b>${esc(i.han)}</div><div class="l">${esc(i.lo)}</div><div class="m">${i.zh&&i.zh!==i.han?'華語：'+esc(i.zh)+'。':''}${i.zh&&i.zh!==i.han&&i.set!=='red'?'':'意思：'+esc(i.mean)}</div>${i.ex?`<div class="x">例句：${esc(i.ex.t)}（${esc(i.ex.zh)}）</div>`:''}<div class="q">想一想：${esc(i.q)}</div><div class="w">${doLine(i)}</div><div class="ln"></div><div class="ln"></div></div>`).join(''):'<p class="empty">選好詞後，這裡會出現 A4 學習單。</p>'}
+  <div class="foot"><span>我最喜歡的一個：＿＿＿＿＿＿＿＿＿＿＿＿＿＿</span><span>資料：教育部臺灣台語常用詞辭典</span></div></div>`;
+}
+function pagesHTML(l){const c=l.length?chunk(l):[[]],t=sheetTitle(l);return c.map((items,k)=>`<div class="a4box">${pageHTML(items,k+1,c.length,k*PER,t)}</div>`).join('')}
+function fitSheets(){document.querySelectorAll('#sheet .a4box').forEach(b=>{const s=b.clientWidth/794;const a=b.firstElementChild;a.style.transform=`scale(${s})`;b.style.height=(1123*s)+'px'})}
+const loaded={};
+function loadScript(u){return loaded[u]||(loaded[u]=new Promise((res,rej)=>{const t=document.createElement('script');t.src=u;t.onload=res;t.onerror=()=>rej(new Error('load'));document.head.appendChild(t)}))}
+const CDN={ppt:'https://cdn.jsdelivr.net/npm/pptxgenjs@3.12.0/dist/pptxgen.bundle.js',h2c:'https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js',pdf:'https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js'};
+function busy(btn,on,txt){if(on){btn.dataset.t=btn.textContent;btn.textContent=txt;btn.disabled=true}else{btn.textContent=btn.dataset.t;btn.disabled=false}}
+async function exportPDF(){
+  const l=lessonList();if(!l.length)return;const b=$('#dlPdf');busy(b,true,'產生 PDF 中…');const t=sheetTitle(l);
+  try{
+    await Promise.all([loadScript(CDN.h2c),loadScript(CDN.pdf)]);await document.fonts.ready;
+    const host=document.createElement('div');host.style.cssText='position:fixed;left:-9999px;top:0;width:794px';document.body.appendChild(host);
+    const c=chunk(l);host.innerHTML=c.map((it,k)=>pageHTML(it,k+1,c.length,k*PER,t)).join('');
+    const doc=new window.jspdf.jsPDF({orientation:'p',unit:'mm',format:'a4'});
+    const pages=[...host.querySelectorAll('.a4')];
+    for(let k=0;k<pages.length;k++){const cv=await html2canvas(pages[k],{scale:2,backgroundColor:'#ffffff',useCORS:true});if(k)doc.addPage();doc.addImage(cv.toDataURL('image/jpeg',.92),'JPEG',0,0,210,297)}
+    host.remove();doc.save(t+'.pdf');
+  }catch(e){$('#dlNote').textContent='PDF 產生失敗，請確認網路連線後再試一次。'}
+  busy(b,false);
+}
+async function exportPPT(kind){
+  const l=lessonList();if(!l.length)return;const b=kind==='a4'?$('#dlPptA4'):$('#dlPpt169');busy(b,true,'產生 PPT 中…');const T=sheetTitle(l);
+  try{
+    await loadScript(CDN.ppt);const P=new PptxGenJS();
+    const F='Microsoft JhengHei',FL='Times New Roman',IND='2B66B1',BR='D23F3A',GR='555555';
+    const fitPt=(n,w,h,max,min,lines,cw=1,lh=1.22)=>{for(let pt=max;pt>min;pt-=2){const per=Math.max(1,Math.floor(w*72/(pt*cw)));const ln=Math.ceil(n/per);if(ln<=lines&&ln*pt*lh/72<=h)return pt}return min};
+    const meaning=i=>(i.zh&&i.zh!==i.han?'華語：'+i.zh+'。':'')+(i.zh&&i.zh!==i.han&&i.set!=='red'?'':'意思：'+i.mean);
+    if(kind==='a4'){
+      P.defineLayout({name:'A4P',width:8.27,height:11.69});P.layout='A4P';P.title=T;
+      const c=chunk(l);
+      c.forEach((items,pg)=>{
+        const s=P.addSlide();s.background={color:'FFFFFF'};
+        s.addText(T,{x:.6,y:.4,w:5,h:.65,fontFace:F,fontSize:32,bold:true,color:IND});
+        s.addText(`第 ${pg+1} / ${c.length} 頁`,{x:5.6,y:.55,w:2.07,h:.4,fontFace:F,fontSize:14,color:GR,align:'right'});
+        s.addShape(P.ShapeType.line,{x:.6,y:1.08,w:7.07,h:0,line:{color:IND,width:2.25}});
+        s.addText('姓名＿＿＿＿＿＿＿＿＿＿　日期＿＿＿＿＿＿＿＿',{x:.6,y:1.16,w:7.07,h:.45,fontFace:F,fontSize:16,color:'333333'});
+        items.forEach((i,k)=>{
+          const y=1.7+k*3.12;
+          s.addText([{text:String(pg*PER+k+1)+'  ',options:{color:BR,bold:true}},{text:i.han,options:{color:'1A1A1A',bold:true}}],{x:.6,y,w:6.2,h:.6,fontFace:F,fontSize:30,valign:'top'});
+          if(i.emo)s.addText(i.emo,{x:6.75,y:y-.05,w:.92,h:.75,fontSize:36,align:'right',valign:'top'});
+          s.addText(i.lo,{x:.6,y:y+.6,w:7.07,h:.42,fontFace:FL,fontSize:20,color:IND});
+          s.addText(meaning(i),{x:.6,y:y+1.0,w:7.07,h:.6,fontFace:F,fontSize:fitPt(meaning(i).length,7.07,.6,17,12,2),valign:'top'});
+          s.addText(i.ex?`例句：${i.ex.t}（${i.ex.zh}）`:'',{x:.6,y:y+1.58,w:7.07,h:.36,fontFace:F,fontSize:i.ex?fitPt(i.ex.t.length+i.ex.zh.length+5,7.07,.36,15,11,1):12,color:'333333',valign:'top'});
+          s.addText('想一想：'+i.q,{x:.6,y:y+1.92,w:7.07,h:.38,fontFace:F,fontSize:fitPt(i.q.length+4,7.07,.38,16,12,1),bold:true,color:BR,valign:'top'});
+          s.addText(doLine(i),{x:.6,y:y+2.28,w:7.07,h:.34,fontFace:F,fontSize:15});
+          [2.72,2.98].forEach(d=>s.addShape(P.ShapeType.line,{x:.6,y:y+d,w:7.07,h:0,line:{color:'999999',width:.75,dashType:'sysDot'}}));
+          if(k<items.length-1)s.addShape(P.ShapeType.line,{x:.6,y:y+3.07,w:7.07,h:0,line:{color:'CCCCCC',width:.75}});
+        });
+        s.addShape(P.ShapeType.line,{x:.6,y:11.05,w:7.07,h:0,line:{color:'CCCCCC',width:.75}});
+        s.addText('我最喜歡的一個：＿＿＿＿＿＿＿＿＿＿＿＿＿＿',{x:.6,y:11.1,w:4.6,h:.38,fontFace:F,fontSize:13,color:'666666'});
+        s.addText('資料：教育部臺灣台語常用詞辭典',{x:4.6,y:11.1,w:3.07,h:.38,fontFace:F,fontSize:12,color:'666666',align:'right'});
+      });
+      await P.writeFile({fileName:T+'.pptx'});
+    }else{
+      P.layout='LAYOUT_WIDE';P.title=T.replace('學習單','投影片');
+      const band=(sl,y)=>[['E04A44',0],['3A7CC8',.12],['43A85A',.24]].forEach(([c,o])=>sl.addShape(P.ShapeType.rect,{x:0,y:y+o,w:13.33,h:.1,fill:{color:c},line:{color:c,width:0}}));
+      const cover=T.replace('學習單','');
+      const t=P.addSlide();t.background={color:IND};
+      t.addText(cover,{x:.6,y:1.15,w:12.13,h:2.3,fontFace:F,fontSize:fitPt(cover.length,12,2.2,132,60,1),bold:true,color:'FFFFFF',align:'center',valign:'middle'});
+      t.addText(`今天 ${l.length} 個詞`,{x:.6,y:3.75,w:12.13,h:1.0,fontFace:F,fontSize:48,bold:true,color:'FFFFFF',align:'center',valign:'middle'});
+      t.addText('資料：教育部臺灣台語常用詞辭典',{x:.6,y:4.95,w:12.13,h:.75,fontFace:F,fontSize:30,color:'CFDAEA',align:'center',valign:'middle'});
+      band(t,6.9);
+      l.forEach((i,k)=>{
+        const s=P.addSlide();s.background={color:'F6F4EE'};
+        s.addText(`${k+1} / ${l.length}　${SETS[i.set].name}・${catName(i)}`,{x:.5,y:.2,w:8,h:.5,fontFace:F,fontSize:20,color:GR});
+        const hasE=!!i.emo,hx=hasE?3.2:.5,hw=hasE?9.6:12.33;
+        if(hasE)s.addText(i.emo,{x:.6,y:.75,w:2.5,h:2.4,fontSize:120,align:'center',valign:'middle'});
+        s.addText(i.han,{x:hx,y:.75,w:hw,h:2.4,fontFace:F,fontSize:fitPt(i.han.length,hw-.2,2.3,150,60,1),bold:true,color:'1F2633',align:hasE?'left':'center',valign:'middle'});
+        s.addText(i.lo,{x:.5,y:3.2,w:12.33,h:.95,fontFace:FL,fontSize:fitPt(i.lo.length,12,.9,48,24,1,.5),color:IND,align:'center',valign:'middle'});
+        const m=meaning(i);
+        s.addText(m,{x:.9,y:4.25,w:11.53,h:1.5,fontFace:F,fontSize:fitPt(m.length,10.9,1.35,44,20,3),color:'1F2633',align:'center',valign:'middle',fill:{color:'FFFFFF'},line:{color:'D9D5CC',width:1},rectRadius:.15,shape:P.ShapeType.roundRect});
+        const ex=i.ex?`例句：${i.ex.t}`:'聊一聊：'+i.q;
+        s.addText(ex,{x:.5,y:5.85,w:12.33,h:1.2,fontFace:F,fontSize:fitPt(ex.length,12,1.1,34,18,2),bold:true,color:BR,align:'center',valign:'middle'});
+        band(s,7.14);
+        s.addNotes(`${i.han}\n${i.lo}\n${m}\n${i.ex?`例句：${i.ex.t}\n${i.ex.lo}\n${i.ex.zh}\n`:''}帶領提問：${i.q}`);
+      });
+      const e=P.addSlide();e.background={color:'F6F4EE'};
+      e.addText('您最喜歡哪一個？',{x:.5,y:1.5,w:12.33,h:2.0,fontFace:F,fontSize:88,bold:true,color:IND,align:'center',valign:'middle'});
+      e.addText('回家說給家人聽',{x:.5,y:3.9,w:12.33,h:1.3,fontFace:F,fontSize:56,bold:true,color:BR,align:'center',valign:'middle'});
+      band(e,7.14);
+      await P.writeFile({fileName:T.replace('學習單','投影片')+'.pptx'});
+    }
+  }catch(e){$('#dlNote').textContent='PPT 產生失敗，請確認網路連線後再試一次。'}
+  busy(b,false);
+}
+})();
+</script>
+
+</body></html>
