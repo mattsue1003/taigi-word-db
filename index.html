@@ -332,6 +332,20 @@ nav.tabs a[aria-current="page"]::after{content:"";position:absolute;left:14px;ri
 .stage .bighan,.quiz .prompt{font-family:var(--hand)}
 .stage::after,#quiz.full::after{height:10px;background:linear-gradient(90deg,var(--bag-b) 0 33.3%,var(--bag-r) 33.3% 66.6%,var(--bag-g) 66.6%)}
 footer{font-family:var(--hand);text-align:center}
+/* ChatGPT 手繪水彩圖：白紙底，深色模式也放在淺色紙片上 */
+img.pic{display:block;object-fit:contain;background:var(--c-white);border-radius:8px}
+.card img.pic.emo{position:absolute;right:12px;top:46px;width:96px;height:96px;border:1px solid var(--line)}
+.card.hasemo .han,.card.hasemo .lo,.card.hasemo .zh{padding-right:104px}
+.card.hasemo .mean{min-height:0}
+.stage .bigemo img.pic{height:calc(var(--z)*clamp(150px,30vh,340px));width:auto;aspect-ratio:1;margin:0 auto;border-radius:16px}
+.quiz .bigemo{display:flex;justify-content:center}
+.quiz .bigemo img.pic{height:clamp(160px,30vh,320px);width:auto;aspect-ratio:1;border-radius:16px;border:1.5px solid var(--line)}
+#quiz.full .quiz .bigemo img.pic{height:calc(var(--z)*clamp(170px,34vh,380px))}
+.opt img.pic.e{width:2.6em;height:2.6em;flex:none;border-radius:8px;align-self:center}
+.opt{align-items:center}
+.rvpic{display:flex;justify-content:center}.rvpic img.pic{width:clamp(110px,16vh,180px);height:auto;aspect-ratio:1}
+img.pic.mini{display:inline-block;width:30px;height:30px;vertical-align:middle;border-radius:5px}
+.a4 .h img.pic.e{float:right;width:84px;height:84px;background:#fff;margin-top:-6px}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -494,7 +508,7 @@ footer{font-family:var(--hand);text-align:center}
     </section>
     <section>
       <h2>資料來源與授權</h2>
-      <p>詞目、台羅、釋義、例句與真人錄音來自<a href="https://sutian.moe.edu.tw/" target="_blank" rel="noopener">教育部臺灣台語常用詞辭典</a>，依其創用 CC 姓名標示─禁止改作授權使用；資料整理參考 g0v <a href="https://github.com/g0v/moedict-data-twblg" target="_blank" rel="noopener">moedict-data-twblg</a>。AI 合成聲音由<a href="https://hapsing.ithuan.tw/" target="_blank" rel="noopener">意傳科技台語語音合成</a>依辭典台羅產生。圖示使用裝置內建的表情符號，只是示意。分類、產季、帶領提問由愛迪樂職能治療所整理。</p>
+      <p>詞目、台羅、釋義、例句與真人錄音來自<a href="https://sutian.moe.edu.tw/" target="_blank" rel="noopener">教育部臺灣台語常用詞辭典</a>，依其創用 CC 姓名標示─禁止改作授權使用；資料整理參考 g0v <a href="https://github.com/g0v/moedict-data-twblg" target="_blank" rel="noopener">moedict-data-twblg</a>。AI 合成聲音由<a href="https://hapsing.ithuan.tw/" target="_blank" rel="noopener">意傳科技台語語音合成</a>依辭典台羅產生。動物和水果的圖是用 ChatGPT 依辭典描述生成的手繪水彩圖，只是示意。分類、產季、帶領提問由愛迪樂職能治療所整理。</p>
       <p>少數詞辭典只收華語對照、沒有解釋（例如草莓、海龜、無尾熊），解釋是這裡補寫的；「釋迦」辭典只收佛號，這裡借同音詞當水果名。</p>
       <p>同系列：<a href="https://mattsue1003.github.io/taigi-proverb-lessons/" target="_blank" rel="noopener">台語俗諺教案庫</a>（388 則俗諺）。</p>
     </section>
@@ -566,6 +580,11 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-voice]');i
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 const norm=s=>s.normalize('NFD').replace(/[̀-ͯ͘]/g,'').toLowerCase();
 const catName=it=>CATS[it.set][it.cat];
+/* 圖：ChatGPT 生的手繪水彩圖（img/*.webp），還沒有圖的用表情符號 */
+const hp=i=>!!(i&&(i.img||i.emo));
+const pk=i=>i.img||i.emo||'';
+function picHTML(i,cls){return i.img?`<img class="pic ${cls}" src="${i.img}" alt="${esc(i.zh||i.han)}" ${cls==='emo'||cls==='mini'?'loading="lazy" ':''}decoding="async">`:`<span class="${cls}" aria-hidden="true">${i.emo}</span>`}
+function toPNG(u){return new Promise((res,rej)=>{const im=new Image();im.onload=()=>{const c=document.createElement('canvas');c.width=c.height=400;const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,400,400);g.drawImage(im,0,0,400,400);res(c.toDataURL('image/jpeg',.88))};im.onerror=rej;im.src=u})}
 const inSet=()=>ITEMS.filter(i=>i.set===SET);
 
 fetch('data.json').then(r=>r.json()).then(d=>{
@@ -581,7 +600,7 @@ function drawSets(){
 $('#sets').addEventListener('click',e=>{const b=e.target.closest('[data-set]');if(!b||b.dataset.set===SET)return;SET=b.dataset.set;store.set('twd-set',SET);
   state={cat:'all',pat:'all',q:$('#q').value,ex:$('#fEx').checked,pic:$('#fPic').checked,shown:30};drawSets();setChanged()});
 function setChanged(){catChips();renderGrid();drawModes();scopeOptions($('#gScope'));scopeOptions($('#lsCat'));$('#quiz').innerHTML='';G=null;drawFlow();
-  $('#fPicWrap').hidden=SET==='red';$('#q').placeholder=SET==='red'?'搜尋漢字、台羅或意思，例如：紅、sio、熱':SET==='ani'?'搜尋漢字、台羅或華語，例如：雞、tsiáu、螢火蟲':'搜尋漢字、台羅或華語，例如：梨、kam、芒果'}
+  $('#fPicWrap').hidden=SET==='red'||inSet().every(i=>i.img);$('#q').placeholder=SET==='red'?'搜尋漢字、台羅或意思，例如：紅、sio、熱':SET==='ani'?'搜尋漢字、台羅或華語，例如：雞、tsiáu、螢火蟲':'搜尋漢字、台羅或華語，例如：梨、kam、芒果'}
 
 /* ---------- 路由 ---------- */
 function route(){
@@ -599,11 +618,11 @@ addEventListener('hashchange',route);
 /* ---------- 查詞 ---------- */
 function filtered(){
   const q=norm(state.q.trim());
-  const r=inSet().filter(i=>(state.cat==='all'||(state.cat==='zod'?i.zod:i.cat===state.cat))&&(state.pat==='all'||patKey(i.p)===state.pat)&&(!state.ex||i.ex)&&(!state.pic||i.emo)&&(!q||i._s.includes(q)));
+  const r=inSet().filter(i=>(state.cat==='all'||(state.cat==='zod'?i.zod:i.cat===state.cat))&&(state.pat==='all'||patKey(i.p)===state.pat)&&(!state.ex||i.ex)&&(!state.pic||hp(i))&&(!q||i._s.includes(q)));
   if(q)return r;
   // 預設排序：照分類順序；疊字 ABB 最前面，有例句、有圖的優先
   const co=Object.keys(CATS[SET]),po=['ABB','AAB','AABB','AA','X'];
-  return r.slice().sort((a,b)=>(SET==='fru'?(!!b.emo-!!a.emo):0)||(co.indexOf(a.cat)-co.indexOf(b.cat))||(po.indexOf(patKey(a.p))-po.indexOf(patKey(b.p)))||(!!b.ex-!!a.ex)||(!!b.emo-!!a.emo)||(a.n-b.n));
+  return r.slice().sort((a,b)=>(SET==='fru'?(hp(b)-hp(a)):0)||(co.indexOf(a.cat)-co.indexOf(b.cat))||(po.indexOf(patKey(a.p))-po.indexOf(patKey(b.p)))||(!!b.ex-!!a.ex)||(hp(b)-hp(a))||(a.n-b.n));
 }
 function catChips(){
   const base=inSet();const keys=['all',...Object.keys(CATS[SET]).filter(k=>base.some(i=>i.cat===k))];if(SET==='ani')keys.push('zod');
@@ -616,9 +635,9 @@ function catChips(){
 function exHTML(x,cls='ex'){return x?`<div class="${cls}"><span class="t">${esc(x.t)}</span><span class="el">${esc(x.lo)}</span><span class="ez">${esc(x.zh)}</span></div>`:''}
 function cardHTML(i){
   const on=picked.includes(i.id);
-  return `<article class="card ${i.emo?'hasemo':''}" data-id="${i.id}" tabindex="0" role="button" aria-label="放大：${esc(i.han)}">
+  return `<article class="card ${hp(i)?'hasemo':''}" data-id="${i.id}" tabindex="0" role="button" aria-label="放大：${esc(i.han)}">
     <div class="meta"><span><span class="tag">${catName(i)}</span> ${i.set==='red'?`<span class="tag pat">${esc(i.p)}</span>`:''} ${i.zod?'<span class="tag zod">生肖</span>':''}</span><span class="zoom">點卡片放大</span></div>
-    ${i.emo?`<span class="emo" aria-hidden="true">${i.emo}</span>`:''}
+    ${hp(i)?picHTML(i,'emo'):''}
     <p class="han">${esc(i.han)}</p>
     <p class="lo">${esc(i.lo)}</p>
     ${i.zh&&i.zh!==i.han?`<p class="zh">華語：<b>${esc(i.zh)}</b></p>`:''}
@@ -662,7 +681,7 @@ let SL=[],SI=0,SS=0,stageRet=null;
 function openStage(list,i){if(!list.length)return;stageRet=document.activeElement;SL=list;SI=Math.max(0,i);$('#stage').hidden=false;document.body.style.overflow='hidden';drawStage();$('#stage').focus()}
 function drawStage(){
   const it=SL[SI];$('#stPos').textContent=`${SI+1} / ${SL.length}　${SETS[it.set].name}・${catName(it)}`;
-  $('#stEmo').textContent=it.emo||'';$('#stEmo').hidden=!it.emo;
+  $('#stEmo').innerHTML=hp(it)?picHTML(it,''):'';$('#stEmo').hidden=!hp(it);
   $('#stHan').textContent=it.han;$('#stLo').textContent=it.lo;
   $('#stZh').textContent=it.zh&&it.zh!==it.han?'華語：'+it.zh:'';
   $('#stMean').textContent=it.mean;$('#stMean').classList.toggle('small',it.mean.length>40);
@@ -704,14 +723,14 @@ let mode=null,G=null;
 function drawModes(){const ms=MODES[SET];if(!ms.some(m=>m[0]===mode))mode=ms[0][0];
   $('#modes').innerHTML=ms.map(([k,b,s])=>`<button class="mode" data-m="${k}" aria-pressed="${mode===k}" type="button"><b>${b}</b><span>${s}</span></button>`).join('')}
 function scopeOptions(sel){
-  sel.innerHTML='<option value="all">全部主題</option>'+(SET==='ani'?'<option value="zod">十二生肖</option>':'')+(SET!=='red'?'<option value="pic">只用有圖的</option>':'')+Object.entries(CATS[SET]).filter(([k])=>inSet().some(i=>i.cat===k)).map(([k,v])=>`<option value="${k}">${v}</option>`).join('');
+  sel.innerHTML='<option value="all">全部主題</option>'+(SET==='ani'?'<option value="zod">十二生肖</option>':'')+(SET!=='red'&&!inSet().every(i=>i.img)?'<option value="pic">只用有圖的</option>':'')+Object.entries(CATS[SET]).filter(([k])=>inSet().some(i=>i.cat===k)).map(([k,v])=>`<option value="${k}">${v}</option>`).join('');
 }
 const FILLP=['ABB','AAB','AABB','AAA','AABC','ABCC'];
 function blankIdx(it){const h=[...it.han],c={};h.forEach(x=>c[x]=(c[x]||0)+1);return h.map((x,i)=>c[x]>1?i:-1).filter(i=>i>=0)}
 const fillAns=it=>blankIdx(it).map(i=>[...it.han][i]).join('');
 function pool(scope){
   let p=inSet();
-  if(scope==='zod')p=p.filter(i=>i.zod);else if(scope==='pic')p=p.filter(i=>i.emo);else if(scope!=='all')p=p.filter(i=>i.cat===scope);
+  if(scope==='zod')p=p.filter(i=>i.zod);else if(scope==='pic')p=p.filter(hp);else if(scope!=='all')p=p.filter(i=>i.cat===scope);
   if(mode==='fill')p=p.filter(i=>FILLP.includes(i.p));
   if(mode==='ear'||mode==='say'||mode==='mean')p=p.filter(hasAudio);
   if(mode==='find')p=p.filter(i=>i.mean.length>=4);
@@ -731,9 +750,9 @@ function distractors(it,f,src){
     if(f==='fill'){if(x.p!==it.p)return false;const h=[...it.han],bi=blankIdx(it),vv=[...v];bi.forEach((i,k)=>h[i]=vv[k]);if(words.has(h.join('')))return false}
     return true};
   let others=src.filter(ok);if(others.length<2)others=inSet().filter(x=>(f!=='fill'||FILLP.includes(x.p))&&ok(x));
-  if(SET!=='red'&&(mode==='ear'||mode==='say'||mode==='pic')&&it.emo){const pe=others.filter(x=>x.emo);if(pe.length>=2)others=pe}
+  if(SET!=='red'&&(mode==='ear'||mode==='say'||mode==='pic')&&hp(it)){const pe=others.filter(hp);if(pe.length>=2)others=pe}
   const sameCat=shuffle(others.filter(x=>x.cat===it.cat)),rest=shuffle(others.filter(x=>x.cat!==it.cat));
-  const pick=[];for(const x of [...sameCat,...rest]){if(pick.length===2)break;if(pick.some(p=>val(p,f)===val(x,f)||(x.emo&&p.emo===x.emo)))continue;if(it.emo&&x.emo===it.emo)continue;pick.push(x)}
+  const pick=[];for(const x of [...sameCat,...rest]){if(pick.length===2)break;if(pick.some(p=>val(p,f)===val(x,f)||(pk(x)&&pk(p)===pk(x))))continue;if(pk(it)&&pk(x)===pk(it))continue;pick.push(x)}
   return pick;
 }
 function startGame(){
@@ -741,6 +760,7 @@ function startGame(){
   if(p.length<3){const s=$('#gScope');s.value='all';p=pool('all')}
   const n=+$('#gNum').value,f=optField();
   G={f,qs:shuffle(p).slice(0,n).map(it=>({it,opts:shuffle([it,...distractors(it,f,p)])})),i:0,score:0,answered:false};
+  G.qs.forEach(q=>[q.it,...q.opts].forEach(o=>{if(o.img)new Image().src=o.img}));
   enterFull();drawQ();
 }
 const qbar=()=>`<div class="qbar"><span class="voiceslot">${voiceHTML()}</span><span class="row"><button class="btn" data-q="zm" type="button" aria-label="字變小">A−</button><button class="btn" data-q="zp" type="button" aria-label="字變大">A＋</button><button class="btn" data-q="exit" type="button">離開全螢幕（Esc）</button></span></div>`;
@@ -750,7 +770,7 @@ document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement
 function exitFull(){$('#quiz').classList.remove('full');document.body.style.overflow='';stopAudio();try{document.fullscreenElement&&document.exitFullscreen().catch(()=>{})}catch(e){}}
 const KA=['1','2','3'];
 function optHTML(o,f){
-  if(f==='zh')return `${o.emo?`<span class="e" aria-hidden="true">${o.emo}</span>`:''}<span>${esc(o.zh||o.han)}</span>`;
+  if(f==='zh')return `${hp(o)?picHTML(o,'e'):''}<span>${esc(o.zh||o.han)}</span>`;
   if(f==='han')return `<span>${esc(o.han)}${SET!=='red'||mode!=='ear'?`<span class="sub">${esc(o.lo)}</span>`:''}</span>`;
   if(f==='fill')return `<span>${esc(fillAns(o))}</span>`;
   return `<span>${esc(o.mean)}</span>`;
@@ -766,7 +786,7 @@ function drawQ(){
   }else{
     const what=SET==='ani'?'動物':'水果';
     if(mode==='ear'){prompt='聽聽看';hint=`這是哪一種${what}？`}
-    if(mode==='pic'){top=it.emo?`<p class="bigemo" aria-hidden="true">${it.emo}</p>`:'';prompt=esc(it.zh||it.han);hint='台語怎麼講？';play1=false;small=!it.emo&&false}
+    if(mode==='pic'){top=hp(it)?`<div class="bigemo">${picHTML(it,'')}</div>`:'';prompt=esc(it.zh||it.han);hint='台語怎麼講？';play1=false}
     if(mode==='say'){prompt=esc(it.han);hint='華語叫做什麼？'}
     if(mode==='find'){prompt=esc(it.mean.length>60?it.mean.slice(0,60)+'…':it.mean);small=true;hint=`這是哪一種${what}？`;play1=false}
   }
@@ -788,7 +808,7 @@ function onQuiz(e){
     $$('.opt').forEach((x,k)=>{if(q.opts[k].id===q.it.id)x.classList.add('right');else if(x===b)x.classList.add('wrong')});
     const it=q.it;
     $('#rv').innerHTML=`<div class="reveal"><p class="hint">${right?'答對了！':'沒關係，正確答案是綠色那個。'}</p>
-      <p class="han">${it.emo?esc(it.emo)+' ':''}${esc(it.han)}</p><p class="lo">${esc(it.lo)}</p>${it.zh&&it.zh!==it.han?`<p class="mean">華語：${esc(it.zh)}</p>`:`<p class="mean">${esc(it.mean)}</p>`}<p class="q">聊一聊：${esc(it.q)}</p>
+      ${it.img?`<div class="rvpic">${picHTML(it,'')}</div>`:''}<p class="han">${!it.img&&it.emo?esc(it.emo)+' ':''}${esc(it.han)}</p><p class="lo">${esc(it.lo)}</p>${it.zh&&it.zh!==it.han?`<p class="mean">華語：${esc(it.zh)}</p>`:`<p class="mean">${esc(it.mean)}</p>`}<p class="q">聊一聊：${esc(it.q)}</p>
       <div class="row" style="justify-content:center">${hasAudio(it)?'<button class="btn big" data-q="play" type="button">▶ 聽錄音</button>':''}<button class="btn big primary" data-q="next" type="button">${G.i+1<G.qs.length?'下一題':'看成績'}</button></div></div>`;
     if(hasAudio(it)&&mode!=='ear')play(it);
     $('#rv').scrollIntoView({behavior:'smooth',block:'end'});
@@ -821,8 +841,8 @@ function initLesson(){
   drawFlow();
   $('#autoPick').onclick=()=>{
     const s=$('#lsCat').value;let p=inSet();
-    p=s==='all'?p:s==='zod'?p.filter(i=>i.zod):s==='pic'?p.filter(i=>i.emo):p.filter(i=>i.cat===s);
-    const good=i=>hasAudio(i)&&(i.ex||i.emo);
+    p=s==='all'?p:s==='zod'?p.filter(i=>i.zod):s==='pic'?p.filter(hp):p.filter(i=>i.cat===s);
+    const good=i=>hasAudio(i)&&(i.ex||hp(i));
     picked=[...shuffle(p.filter(good)),...shuffle(p.filter(i=>!good(i)))].slice(0,6).map(i=>i.id);store.set('twd-picked',picked);renderLesson();
   };
   $('#clearPick').onclick=()=>{picked=[];store.set('twd-picked',picked);renderLesson()};
@@ -841,7 +861,7 @@ const lessonList=()=>picked.map(id=>byId[id]).filter(Boolean);
 function renderLesson(){
   const l=lessonList();
   $('#pickInfo').textContent=l.length?`已選 ${l.length} 個（建議 4～8 個，三個詞庫可以混著選）`:'還沒選。上面選好主題按「幫我挑 6 個」，或到「查詞」按「＋ 加入課程」。';
-  $('#picked').innerHTML=l.map(i=>`<li><span class="t">${i.emo?i.emo+' ':''}${esc(i.han)} <span class="tag">${SETS[i.set].name}</span></span><span class="row" style="flex:none">${hasAudio(i)?`<button class="btn" data-a="play" data-id="${i.id}" type="button" aria-label="播放">▶</button>`:''}<button class="btn" data-a="rm" data-id="${i.id}" type="button" aria-label="移除">✕</button></span></li>`).join('');
+  $('#picked').innerHTML=l.map(i=>`<li><span class="t">${hp(i)?picHTML(i,'mini')+' ':''}${esc(i.han)} <span class="tag">${SETS[i.set].name}</span></span><span class="row" style="flex:none">${hasAudio(i)?`<button class="btn" data-a="play" data-id="${i.id}" type="button" aria-label="播放">▶</button>`:''}<button class="btn" data-a="rm" data-id="${i.id}" type="button" aria-label="移除">✕</button></span></li>`).join('');
   $('#showLesson').disabled=!l.length;
   $('#sheet').innerHTML=pagesHTML(l);fitSheets();
   ['#dlPdf','#dlPptA4','#dlPpt169'].forEach(k=>$(k).disabled=!l.length);
@@ -854,7 +874,7 @@ const doLine=i=>i.set==='red'?'用這個詞造一句：':'畫畫看，或寫下�
 function pageHTML(items,p,n,start,title){
   return `<div class="a4"><div class="hd"><h4>${esc(title)}</h4><span class="pg">第 ${p} / ${n} 頁</span></div>
   <p class="sub">姓名＿＿＿＿＿＿＿＿＿＿　日期＿＿＿＿＿＿＿＿</p>
-  ${items.length?items.map((i,k)=>`<div class="item"><div class="h">${i.emo?`<span class="e">${i.emo}</span>`:''}<b>${start+k+1}</b>${esc(i.han)}</div><div class="l">${esc(i.lo)}</div><div class="m">${i.zh&&i.zh!==i.han?'華語：'+esc(i.zh)+'。':''}${i.zh&&i.zh!==i.han&&i.set!=='red'?'':'意思：'+esc(i.mean)}</div>${i.ex?`<div class="x">例句：${esc(i.ex.t)}（${esc(i.ex.zh)}）</div>`:''}<div class="q">想一想：${esc(i.q)}</div><div class="w">${doLine(i)}</div><div class="ln"></div><div class="ln"></div></div>`).join(''):'<p class="empty">選好詞後，這裡會出現 A4 學習單。</p>'}
+  ${items.length?items.map((i,k)=>`<div class="item"><div class="h">${hp(i)?picHTML(i,'e'):''}<b>${start+k+1}</b>${esc(i.han)}</div><div class="l">${esc(i.lo)}</div><div class="m">${i.zh&&i.zh!==i.han?'華語：'+esc(i.zh)+'。':''}${i.zh&&i.zh!==i.han&&i.set!=='red'?'':'意思：'+esc(i.mean)}</div>${i.ex?`<div class="x">例句：${esc(i.ex.t)}（${esc(i.ex.zh)}）</div>`:''}<div class="q">想一想：${esc(i.q)}</div><div class="w">${doLine(i)}</div><div class="ln"></div><div class="ln"></div></div>`).join(''):'<p class="empty">選好詞後，這裡會出現 A4 學習單。</p>'}
   <div class="foot"><span>我最喜歡的一個：＿＿＿＿＿＿＿＿＿＿＿＿＿＿</span><span>資料：教育部臺灣台語常用詞辭典</span></div></div>`;
 }
 function pagesHTML(l){const c=l.length?chunk(l):[[]],t=sheetTitle(l);return c.map((items,k)=>`<div class="a4box">${pageHTML(items,k+1,c.length,k*PER,t)}</div>`).join('')}
@@ -870,7 +890,7 @@ async function exportPDF(){
     const host=document.createElement('div');host.style.cssText='position:fixed;left:-9999px;top:0;width:794px';document.body.appendChild(host);
     const c=chunk(l);host.innerHTML=c.map((it,k)=>pageHTML(it,k+1,c.length,k*PER,t)).join('');
     const doc=new window.jspdf.jsPDF({orientation:'p',unit:'mm',format:'a4'});
-    const pages=[...host.querySelectorAll('.a4')];
+    await Promise.all([...host.querySelectorAll('img')].map(im=>im.complete?0:new Promise(r=>{im.onload=im.onerror=r})));const pages=[...host.querySelectorAll('.a4')];
     for(let k=0;k<pages.length;k++){const cv=await html2canvas(pages[k],{scale:2,backgroundColor:'#ffffff',useCORS:true});if(k)doc.addPage();doc.addImage(cv.toDataURL('image/jpeg',.92),'JPEG',0,0,210,297)}
     host.remove();doc.save(t+'.pdf');
   }catch(e){$('#dlNote').textContent='PDF 產生失敗，請確認網路連線後再試一次。'}
@@ -879,7 +899,7 @@ async function exportPDF(){
 async function exportPPT(kind){
   const l=lessonList();if(!l.length)return;const b=kind==='a4'?$('#dlPptA4'):$('#dlPpt169');busy(b,true,'產生 PPT 中…');const T=sheetTitle(l);
   try{
-    await loadScript(CDN.ppt);const P=new PptxGenJS();
+    await loadScript(CDN.ppt);const P=new PptxGenJS();const IMG={};for(const i of l)if(i.img)try{IMG[i.id]=await toPNG(i.img)}catch(e){}
     const F='Microsoft JhengHei',FL='Times New Roman',IND='2B66B1',BR='D23F3A',GR='555555';
     const fitPt=(n,w,h,max,min,lines,cw=1,lh=1.22)=>{for(let pt=max;pt>min;pt-=2){const per=Math.max(1,Math.floor(w*72/(pt*cw)));const ln=Math.ceil(n/per);if(ln<=lines&&ln*pt*lh/72<=h)return pt}return min};
     const meaning=i=>(i.zh&&i.zh!==i.han?'華語：'+i.zh+'。':'')+(i.zh&&i.zh!==i.han&&i.set!=='red'?'':'意思：'+i.mean);
@@ -895,7 +915,7 @@ async function exportPPT(kind){
         items.forEach((i,k)=>{
           const y=1.7+k*3.12;
           s.addText([{text:String(pg*PER+k+1)+'  ',options:{color:BR,bold:true}},{text:i.han,options:{color:'1A1A1A',bold:true}}],{x:.6,y,w:6.2,h:.6,fontFace:F,fontSize:30,valign:'top'});
-          if(i.emo)s.addText(i.emo,{x:6.75,y:y-.05,w:.92,h:.75,fontSize:36,align:'right',valign:'top'});
+          if(IMG[i.id])s.addImage({data:IMG[i.id],x:6.67,y:y-.08,w:1.0,h:1.0});else if(i.emo)s.addText(i.emo,{x:6.75,y:y-.05,w:.92,h:.75,fontSize:36,align:'right',valign:'top'});
           s.addText(i.lo,{x:.6,y:y+.6,w:7.07,h:.42,fontFace:FL,fontSize:20,color:IND});
           s.addText(meaning(i),{x:.6,y:y+1.0,w:7.07,h:.6,fontFace:F,fontSize:fitPt(meaning(i).length,7.07,.6,17,12,2),valign:'top'});
           s.addText(i.ex?`例句：${i.ex.t}（${i.ex.zh}）`:'',{x:.6,y:y+1.58,w:7.07,h:.36,fontFace:F,fontSize:i.ex?fitPt(i.ex.t.length+i.ex.zh.length+5,7.07,.36,15,11,1):12,color:'333333',valign:'top'});
@@ -921,14 +941,15 @@ async function exportPPT(kind){
       l.forEach((i,k)=>{
         const s=P.addSlide();s.background={color:'F6F4EE'};
         s.addText(`${k+1} / ${l.length}　${SETS[i.set].name}・${catName(i)}`,{x:.5,y:.2,w:8,h:.5,fontFace:F,fontSize:20,color:GR});
-        const hasE=!!i.emo,hx=hasE?3.2:.5,hw=hasE?9.6:12.33;
-        if(hasE)s.addText(i.emo,{x:.6,y:.75,w:2.5,h:2.4,fontSize:120,align:'center',valign:'middle'});
+        const hasE=hp(i),hx=hasE?3.2:.5,hw=hasE?9.6:12.33;
+        if(IMG[i.id])s.addImage({data:IMG[i.id],x:.6,y:.75,w:2.4,h:2.4});else if(hasE)s.addText(i.emo,{x:.6,y:.75,w:2.5,h:2.4,fontSize:120,align:'center',valign:'middle'});
         s.addText(i.han,{x:hx,y:.75,w:hw,h:2.4,fontFace:F,fontSize:fitPt(i.han.length,hw-.2,2.3,150,60,1),bold:true,color:'1F2633',align:hasE?'left':'center',valign:'middle'});
         s.addText(i.lo,{x:.5,y:3.2,w:12.33,h:.95,fontFace:FL,fontSize:fitPt(i.lo.length,12,.9,48,24,1,.5),color:IND,align:'center',valign:'middle'});
         const m=meaning(i);
         s.addText(m,{x:.9,y:4.25,w:11.53,h:1.5,fontFace:F,fontSize:fitPt(m.length,10.9,1.35,44,20,3),color:'1F2633',align:'center',valign:'middle',fill:{color:'FFFFFF'},line:{color:'D9D5CC',width:1},rectRadius:.15,shape:P.ShapeType.roundRect});
         const ex=i.ex?`例句：${i.ex.t}`:'聊一聊：'+i.q;
-        s.addText(ex,{x:.5,y:5.85,w:12.33,h:1.2,fontFace:F,fontSize:fitPt(ex.length,12,1.1,34,18,2),bold:true,color:BR,align:'center',valign:'middle'});
+        const p1=fitPt(ex.length,12,1.1,34,24,1),one=Math.floor(12*72/p1)>=ex.length;
+        s.addText(ex,{x:.5,y:5.85,w:12.33,h:1.2,fontFace:F,fontSize:one?p1:fitPt(Math.ceil(ex.length/2)*2,12,1.1,30,18,2),bold:true,color:BR,align:'center',valign:'middle'});
         band(s,7.14);
         s.addNotes(`${i.han}\n${i.lo}\n${m}\n${i.ex?`例句：${i.ex.t}\n${i.ex.lo}\n${i.ex.zh}\n`:''}帶領提問：${i.q}`);
       });
