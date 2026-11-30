@@ -255,7 +255,7 @@ footer a{color:var(--indigo)}
   --indigo:#2f7aa6; --indigo-2:#e2eef4; --brick:#d65a50; --brick-2:#f9e4df; --gold:#c98f3c;
   --ok:#4f9150; --ok-2:#e4f0e0; --bad:#d65a50;
   --bag-r:#e06d64; --bag-b:#4b8fc1; --bag-g:#72b46c; --bag-w:#fffefa;
-  --c-red:#e2675e; --c-green:#86bd7c; --c-blue:#3f8fb8; --c-tea:#c48a58; --c-yellow:#f2c95a; --c-steel:#c9ced0; --c-white:#fbfaf6;
+  --c-red:#e2675e; --c-green:#86bd7c; --c-blue:#3f8fb8; --c-tea:#c48a58; --c-yellow:#f2c95a; --c-steel:#c9ced0; --c-white:#fbfaf6; --c-milk:#dcb98f;
   --hand:"LXGW WenKai TC","Kaiti TC","BiauKai",serif; --en:"Amatic SC","Gill Sans",sans-serif;
   --serif:var(--hand);
   --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .42 0 0 0 0 .36 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
@@ -264,7 +264,7 @@ footer a{color:var(--indigo)}
   --bg:#1e1c19; --paper:#282521; --ink:#eee8dc; --muted:#aaa296; --line:#3b3731;
   --indigo:#86bfe0; --indigo-2:#1f3340; --brick:#f08c80; --brick-2:#3d2622; --gold:#e3b464;
   --ok:#93cc8c; --ok-2:#22331f; --bad:#f08c80; --bag-w:#282521;
-  --c-red:#d96a60; --c-green:#79ad70; --c-blue:#4b93bb; --c-tea:#b98457; --c-yellow:#e0b94f; --c-steel:#a8aeb0; --c-white:#ece8df;
+  --c-red:#d96a60; --c-green:#79ad70; --c-blue:#4b93bb; --c-tea:#b98457; --c-yellow:#e0b94f; --c-steel:#a8aeb0; --c-white:#ece8df; --c-milk:#b8966c;
   --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 body{background:var(--bg) var(--grain)}
 
@@ -276,7 +276,7 @@ header.top{background:transparent}
 .doodle{margin:0;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center}
 .doodle svg{width:clamp(70px,9vw,112px);height:clamp(70px,9vw,112px);overflow:visible}
 .doodle.d2,.doodle.d3{transform:translateY(-18px)}
-.doodle.d2 svg{transform:rotate(-8deg)}
+.doodle.d2 svg{transform:rotate(-4deg)}
 .doodle figcaption{font-family:var(--hand);font-weight:700;font-size:17px;letter-spacing:.2em;line-height:1.2}
 .doodle small,.setbtn .en,.brand .en{display:block;font-family:var(--en);font-weight:400;font-style:normal;letter-spacing:.06em;color:var(--muted)}
 .doodle small{font-size:15px;letter-spacing:.04em;margin-top:2px}
@@ -336,9 +336,12 @@ footer{font-family:var(--hand);text-align:center}
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
-    <symbol id="i-jiaobei" viewBox="0 0 100 100"><g stroke="var(--ink)" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round">
-      <path d="M17 64C11 42 27 25 46 29c-7 9-9 23-2 38-10 7-23 5-27-3z" fill="var(--c-red)"/><path d="M24 58c-2-10 4-20 13-23" fill="none" opacity=".45"/>
-      <path d="M83 52c5-21-11-35-28-29 6 8 8 22 2 36 10 6 22 3 26-7z" fill="var(--c-red)"/><path d="M77 47c1-9-4-17-12-19" fill="none" opacity=".45"/></g></symbol>
+    <symbol id="i-boba" viewBox="0 0 100 100"><g stroke="var(--ink)" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M58 4 50 34" stroke="var(--c-red)" stroke-width="6"/><path d="M58 4 50 34" fill="none"/>
+      <path d="M26 34h48l-7 58H33z" fill="var(--c-milk)"/>
+      <path d="M24 34c4-12 48-12 52 0z" fill="var(--c-white)"/><path d="M22 34h56"/>
+      <path d="M29 56h42" opacity=".35"/>
+      <g fill="var(--ink)" stroke="none"><circle cx="38" cy="84" r="4"/><circle cx="47" cy="86" r="4"/><circle cx="56" cy="84" r="4"/><circle cx="63" cy="86" r="3.6"/><circle cx="42" cy="77" r="3.8"/><circle cx="52" cy="78" r="3.8"/><circle cx="61" cy="77" r="3.6"/><circle cx="37" cy="88" r="3"/></g></g></symbol>
     <symbol id="i-cooker" viewBox="0 0 100 100"><g stroke="var(--ink)" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round">
       <path d="M21 44h58v30c0 8-5 12-12 12H33c-7 0-12-4-12-12z" fill="var(--c-green)"/>
       <path d="M15 44c4-15 66-15 70 0z" fill="var(--c-steel)"/><rect x="44" y="23" width="12" height="8" rx="2" fill="var(--c-steel)"/>
@@ -371,7 +374,7 @@ footer{font-family:var(--hand);text-align:center}
     <button class="themebtn" id="themeBtn" type="button" aria-label="切換深色或淺色模式"></button>
     <div class="poster">
       <figure class="doodle d1"><svg><use href="#i-slipper"/></svg><figcaption>藍白拖<small>Blue and white slippers</small></figcaption></figure>
-      <figure class="doodle d2"><svg><use href="#i-jiaobei"/></svg><figcaption>筊杯<small>Jiaobei</small></figcaption></figure>
+      <figure class="doodle d2"><svg><use href="#i-boba"/></svg><figcaption>珍奶<small>Bubble tea</small></figcaption></figure>
       <div class="brand">
         <h1>臺語好詞</h1>
         <p class="en">Taiwanese Words</p>
@@ -486,19 +489,19 @@ footer{font-family:var(--hand);text-align:center}
         <li>動物可以學叫聲，水果可以帶實物或圖卡讓長輩摸、聞，再說台語名字。</li>
         <li>各地說法不同很正常，可以問「您那裡怎麼講？」長輩唸得跟錄音不一樣時不必糾正，辭典音是標準音，各地腔調都對。</li>
         <li>投影大字模式：點整張卡片就放大。鍵盤 ← → 換詞、空白鍵看意思與例句、P 播放、＋／− 調字級、Esc 離開。</li>
-        <li>聲音可切換：男聲是教育部辭典真人錄音；女聲是意傳科技台語語音合成（AI），偶爾變調不自然，以男聲為準。</li>
+        <li>聲音可切換：「真人錄音」是教育部辭典的發音人錄音（詞目多由女性發音人錄製）；「AI 合成」是意傳科技台語語音合成，偶爾變調不自然，以真人錄音為準。</li>
       </ul>
     </section>
     <section>
       <h2>資料來源與授權</h2>
-      <p>詞目、台羅、釋義、例句與真人錄音來自<a href="https://sutian.moe.edu.tw/" target="_blank" rel="noopener">教育部臺灣台語常用詞辭典</a>，依其創用 CC 姓名標示─禁止改作授權使用；資料整理參考 g0v <a href="https://github.com/g0v/moedict-data-twblg" target="_blank" rel="noopener">moedict-data-twblg</a>。女聲由<a href="https://hapsing.ithuan.tw/" target="_blank" rel="noopener">意傳科技台語語音合成</a>依辭典台羅產生。圖示使用裝置內建的表情符號，只是示意。分類、產季、帶領提問由愛迪樂職能治療所整理。</p>
+      <p>詞目、台羅、釋義、例句與真人錄音來自<a href="https://sutian.moe.edu.tw/" target="_blank" rel="noopener">教育部臺灣台語常用詞辭典</a>，依其創用 CC 姓名標示─禁止改作授權使用；資料整理參考 g0v <a href="https://github.com/g0v/moedict-data-twblg" target="_blank" rel="noopener">moedict-data-twblg</a>。AI 合成聲音由<a href="https://hapsing.ithuan.tw/" target="_blank" rel="noopener">意傳科技台語語音合成</a>依辭典台羅產生。圖示使用裝置內建的表情符號，只是示意。分類、產季、帶領提問由愛迪樂職能治療所整理。</p>
       <p>少數詞辭典只收華語對照、沒有解釋（例如草莓、海龜、無尾熊），解釋是這裡補寫的；「釋迦」辭典只收佛號，這裡借同音詞當水果名。</p>
       <p>同系列：<a href="https://mattsue1003.github.io/taigi-proverb-lessons/" target="_blank" rel="noopener">台語俗諺教案庫</a>（388 則俗諺）。</p>
     </section>
   </section>
 </main>
 
-<footer class="wrap">資料：教育部臺灣台語常用詞辭典（CC BY-ND 3.0 TW）・女聲：意傳科技・整理：鍾孟修 職能治療師</footer>
+<footer class="wrap">資料：教育部臺灣台語常用詞辭典（CC BY-ND 3.0 TW）・AI 合成：意傳科技・整理：鍾孟修 職能治療師</footer>
 
 <div class="stage" id="stage" hidden role="dialog" aria-modal="true" aria-label="投影大字" tabindex="-1">
   <div class="bar">
@@ -527,7 +530,7 @@ footer{font-family:var(--hand);text-align:center}
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
-const SETS={red:{name:'疊字',ico:'jiaobei',en:'Reduplication',desc:'紅記記、冷吱吱、笑咍咍'},ani:{name:'動物',ico:'chick',en:'Animals',desc:'火金蛄、田嬰、厝角鳥仔'},fru:{name:'水果',ico:'pineapple',en:'Fruits',desc:'王梨、檨仔、菝仔'}};
+const SETS={red:{name:'疊字',ico:'boba',en:'Reduplication',desc:'紅記記、冷吱吱、笑咍咍'},ani:{name:'動物',ico:'chick',en:'Animals',desc:'火金蛄、田嬰、厝角鳥仔'},fru:{name:'水果',ico:'pineapple',en:'Fruits',desc:'王梨、檨仔、菝仔'}};
 const PATN={AA:'AA',ABB:'ABB',AAB:'AAB',AABB:'AABB',X:'其他四字'};
 const patKey=p=>['AA','ABB','AAB','AABB'].includes(p)?p:'X';
 let ITEMS,CATS,byId={};
@@ -544,7 +547,7 @@ let picked=store.get('twd-picked',[]);
   const draw=()=>{btn.innerHTML=isDark()?sun+'淺色模式':moon+'深色模式'};
   btn.addEventListener('click',()=>{const t=isDark()?'light':'dark';root.setAttribute('data-theme',t);try{localStorage.setItem('twd-theme',t)}catch(e){}draw()});
   draw();})();
-/* ---------- 聲音：男聲 am、女聲 af 都打包在 packs/ ---------- */
+/* ---------- 聲音：真人錄音 am、AI 合成 af 都打包在 packs/ ---------- */
 const audio=new Audio();
 let voice=store.get('twd-voice','m');
 const hasAudio=it=>!!(it&&(it.am||it.af));
@@ -557,7 +560,7 @@ function play(it){if(!hasAudio(it))return;const t=++playTok;audio.pause();
   const first=voice==='f'?['f',it.af]:['m',it.am],second=voice==='f'?['m',it.am]:['f',it.af];
   const a=first[1]?first:second,b=first[1]?second:null;
   packURL(a[0],a[1]).then(go).catch(()=>{if(b&&b[1])packURL(b[0],b[1]).then(go).catch(()=>{})})}
-function voiceHTML(){return `<span class="voice" role="group" aria-label="聲音"><button type="button" data-voice="m" aria-pressed="${voice==='m'}">男聲・真人</button><button type="button" data-voice="f" aria-pressed="${voice==='f'}">女聲・AI</button></span>`}
+function voiceHTML(){return `<span class="voice" role="group" aria-label="聲音"><button type="button" data-voice="m" aria-pressed="${voice==='m'}">真人錄音</button><button type="button" data-voice="f" aria-pressed="${voice==='f'}">AI 合成</button></span>`}
 function drawVoices(){document.querySelectorAll('.voiceslot').forEach(el=>el.innerHTML=voiceHTML())}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-voice]');if(!b)return;voice=b.dataset.voice;store.set('twd-voice',voice);drawVoices();const st=document.getElementById('stage');if(st&&!st.hidden)play(SL[SI])});
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
